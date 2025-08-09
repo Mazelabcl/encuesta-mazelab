@@ -110,7 +110,12 @@ export default function NeedsScreen({ onNext, onBack }: NeedsScreenProps) {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(prev => prev + 1);
     } else {
-      onNext(answers);
+      // Map the data to match the schema field names
+      onNext({
+        budget: String(answers.budget), // Convert number to string
+        activationTypes: answers.activationType,
+        painPoints: answers.painPoints
+      });
     }
   };
 

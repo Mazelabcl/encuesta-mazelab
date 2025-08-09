@@ -133,26 +133,7 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
               <source src="/attached_assets/Loop AF_1754771904448.mp4" type="video/mp4" />
             </video>
             
-            {/* Central MazeLab Logo */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <motion.div
-                className="text-4xl font-bold text-white bg-gray-900/80 px-6 py-3 rounded-xl border border-[#01e153]/30"
-                animate={{
-                  boxShadow: [
-                    "0 0 20px rgba(1, 225, 83, 0.3)",
-                    "0 0 40px rgba(1, 225, 83, 0.6)",
-                    "0 0 20px rgba(1, 225, 83, 0.3)"
-                  ]
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
-                MazeLab
-              </motion.div>
-            </div>
+
             
             {/* Rotating rings */}
             {[...Array(3)].map((_, i) => (

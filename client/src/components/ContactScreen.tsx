@@ -17,7 +17,7 @@ export default function ContactScreen({ onNext, onBack }: ContactScreenProps) {
     email: "",
     phone: "",
     preferredChannel: "",
-    newsletter: "si"
+    newsletter: ""
   });
 
   const [errors, setErrors] = useState<any>({});

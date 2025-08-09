@@ -93,8 +93,13 @@ export default function ProfileScreen({ onNext, onBack }: ProfileScreenProps) {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(prev => prev + 1);
     } else {
-      // All questions answered, proceed
-      onNext(answers);
+      // Map the data to match the schema field names
+      onNext({
+        buyerPersona: answers.buyerPersona,
+        eventType: answers.eventType.join(','), // Convert array to string
+        sectors: answers.sectors,
+        monthlyProjects: answers.projectVolume
+      });
     }
   };
 
