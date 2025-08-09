@@ -1,0 +1,355 @@
+Mazelab · Diagnóstico de Necesidades 2025
+Documento para implementación (Replit) – UX, contenido y flujo
+Objetivo: encuesta ultra-corta (≈60–90s) para perfilar clientes, entender necesidades y entregar 2 ideas aplicadas al final, con CTAs (descargar / enviar / agendar).
+
+1) Cómo nos presentamos (marca y promesa)
+Tagline (usar tal cual):
+Mazelab — Tech meets creativity.
+
+Subclaim (una línea, debajo del tagline):
+Expertos en activaciones tecnológicas. IA + tendencias siempre on. Creativos y partner, con procesos pro.
+
+Promesa del formulario (texto de apoyo):
+Completa esto en 60 segundos y te regalamos 2 ideas audaces para tu próximo evento, con rangos y setup.
+(“Regalo” = 2 ideas en pantalla + opción de PDF/email.)
+
+Botón: Empezar ahora
+
+2) Estructura general (3 pantallas + cierre)
+Pantalla 0 – Intro (tagline + promesa + botón).
+
+Pantalla 1 – Perfil (4 preguntas).
+
+Pantalla 2 – Necesidad (3 preguntas).
+
+Pantalla 3 – Contacto (datos + switches).
+
+Cierre – Resultado (2 ideas + CTAs).
+
+Micro “Cargando” breve (400–800 ms con skeleton), mostrando 1 tip de una lista (ver sección 7).
+
+Formato UI: paneles tipo modal full-viewport con stepper (1/3, 2/3, 3/3, Resultado). Transición rápida (200–250ms). Sin pantallas intermedias salvo el “Cargando”.
+
+3) Flujo del usuario (de inicio a fin)
+Llega a Pantalla 0, lee tagline/promesa y hace clic en Empezar ahora.
+
+Pantalla 1 (Perfil): responde 4 preguntas, Siguiente.
+
+Cargando (skeleton 400–800 ms) con 1 tip.
+
+Pantalla 2 (Necesidad): responde 3 preguntas, Siguiente.
+
+Pantalla 3 (Contacto): completa datos, elige canal, opt-in, Finalizar.
+
+Resultado: ve 2 ideas con rango/flags/KPI y CTAs: Descargar PDF, Enviarme por email, Agendar 15 min, Ver 1 caso de mi sector.
+
+Se registra evento de conversión.
+
+4) Pantalla 1 – PERFIL (4 preguntas)
+Estilo visual general:
+
+Respuestas como chips grandes con icono + texto (2–3 columnas desktop / 1 columna mobile).
+
+Selección clara (chip “filled”).
+
+Microcopy breve bajo el título si aplica.
+
+Validación: mínimo requisito en cada pregunta según notas.
+
+P1. Buyer persona (elige 1)
+Opciones (chips con icono):
+
+Marketing / Brand (empresa)
+
+RRHH / Internas
+
+Agencia BTL / Experiencial
+
+Productora integral
+
+Freelance / Consultor
+
+Otro
+Requisito: obligatorio.
+Uso interno: tono, ejemplos y urgencia.
+
+P2. Tipo de evento más frecuente (elige 1)
+
+Grandes eventos
+
+BTL
+
+Fiestas de fin de año
+
+Eventos internos
+
+Stands
+
+Congresos
+
+Otro
+Requisito: obligatorio.
+
+P3. Sectores (opcional pero recomendado) (elige hasta 3)
+
+Corporativo (Marketing/Brand)
+
+Trade / Retail (PDV)
+
+RRHH / Interno
+
+Salud & Farma
+
+Educación
+
+Gobierno & ONG
+
+Entretenimiento & Deportes
+
+Tecnología / B2B (Ferias & SaaS)
+
+Otro
+UI: chips multiselección con contador “0/3”.
+Texto auxiliar (gris 12px): “Opcional pero recomendado (hasta 3).”
+
+P4. ¿Cuántos proyectos manejas al mes? (elige 1)
+Chips en una línea: 1–3 · 4–8 · 9–15 · 16–25 · 25+
+Requisito: obligatorio.
+
+Botón principal: Siguiente (deshabilitado si faltan requeridos).
+
+5) Pantalla 2 – NECESIDAD (3 preguntas)
+Estilo visual: formularios cortos, 2–3 controles por bloque. Sin scroll largo en mobile.
+
+P5. Presupuesto típico en ACTIVACIONES (CLP) (elige 1)
+Componente: slider horizontal con “ticks” + etiquetas clicables debajo (ambos sincronizados).
+
+Ticks/etiquetas: < $500k · $500k–$1M · $1M–$1.5M · $1.5M–$2M · $2M–$5M · $5M+
+
+Valor seleccionado queda destacado (chip “filled”).
+
+Debajo del control, mostrar “Ayuda dinámica” según rango (una tarjeta compacta):
+
+Hasta $1M — “Soluciones que cumplen”: Photo Point, Ruleta básica, Captura y entrega instantánea. Visibilidad simple y confiable.
+
+$1–$2.5M — “Adaptación + innovación”: Overlays a medida, IA generativa simple, Sensores básicos, Brazos robóticos demo.
+
+$2.5M+ — “Diferenciación real”: Hologramas interactivos, Body tracking, Avatares AI, Experiencias únicas.
+Regla visual: si el usuario elige $2–$5M o $5M+, mostrar la tercera; si $1M–$2M, la segunda; si <$1M, la primera.
+Requisito: obligatorio.
+
+P6. ¿Qué tipo de activación tienes en mente? (elige hasta 2)
+Chips (con breve ejemplo en texto chico al pasar/hover o línea secundaria):
+
+Entregable (foto/video descargable, shareable)
+
+Interactuar / jugar (tótems, sensores, dinámicas)
+
+Factor WOW (holograma, robot, inmersión)
+
+Transmitir un mensaje/pilar (storytelling, educación, valores)
+Requisito: elegir 1 o 2.
+Texto auxiliar: “Si dudas, elige 2. Afinamos tus ideas con esto.”
+
+P7. Tus 2 principales dolores hoy (elige hasta 2)
+Chips (lenguaje cercano):
+
+Respuestas lentas (cotizaciones que nunca llegan)
+
+Presupuesto se dispara (precios poco claros, cambios de último minuto)
+
+Calidad no cumple (lo prometido ≠ lo entregado)
+
+Tiempos al límite (me estresa llegar a la hora)
+
+Proveedor poco confiable (se caen / llegan tarde)
+
+Comunicación confusa (cambios sin avisar)
+
+Otro
+Requisito: elegir 1 o 2.
+
+Botón principal: Siguiente.
+Al presionar, mostrar Cargando (skeleton 400–800 ms) con 1 tip (ver sección 7).
+
+6) Pantalla 3 – CONTACTO
+Campos (tres obligatorios + switches):
+
+Nombre y Apellido* (input)
+
+Empresa* (input)
+
+Email* (input con validación de formato)
+
+¿Podemos contactarte por WhatsApp? (toggle Sí/No) → si Sí, mostrar Celular (input) como requerido.
+
+Canal preferido (selector): Email / WhatsApp / Llamada / Reunión virtual
+
+Quiero recibir tendencias y novedades (checkbox opt-in)
+
+Botón principal: Finalizar (envía).
+
+7) Micro “Cargando” – 4 tips nuevos (sorprendentes/creativos)
+“Si el lugar no tiene buen internet, te proponemos opciones offline-friendly.”
+“¿Público alto flujo? Priorizamos activaciones de alto throughput.”
+“Farma/Gobierno: ideas compliance-ready.”
+“Stands pequeños: soluciones compactas y vistosas.”
+
+8) Cierre – RESULTADO (2 ideas + CTAs)
+Título: Tus 2 ideas para empezar ya
+Subtítulo: “Ajustadas a tu perfil y rango. Te las enviamos por email.”
+Estructura de cada tarjeta (x2):
+Nombre de la idea + mini-icono.
+1 línea de valor contextual (por qué esta idea para su caso).
+Rango CLP (texto corto).
+Setup (horas) + Footprint (m²).
+Flags (chips pequeños): Internet, Rigging, Espacio, Offline OK.
+KPI sugerido (una métrica: p.ej., “300 UGC/día”).
+
+CTAs (botones):
+Descargar resumen (PDF)
+Enviarme por email (usar email ya ingresado)
+Agendar 15 min (link a Calendly/Meet)
+Ver 1 caso de mi sector (si eligió sector; si no, mostrar “Ver 1 caso destacado”)
+(el caso como tal se procesaria con IA pero aun no..asique de momento inventa un caso sintético y dejalo planteado como se veria).
+
+9) Representación visual por pregunta (resumen operativo)
+Chips: tarjetas redondeadas, icono a la izquierda, label en 1–2 palabras. Estado seleccionado con color de marca.
+
+Multiselect: contador “0/3” a la derecha del título; desactivar chips extra al llegar al máximo.
+
+Slider presupuesto:
+
+Ticks con etiquetas clicables; el thumb muestra el rango al mover.
+
+Al seleccionar, aparece tarjeta de ayuda dinámica (ver P5).
+
+P6 Activación: hasta 2 chips; mostrar “2/2” al alcanzar el máximo.
+
+P7 Dolores: chips con subtítulo pequeño (la frase cercana entre paréntesis).
+
+Contacto: inputs simples; si WhatsApp = Sí, mostrar Celular inmediatamente debajo con asterisco.
+
+10) Validaciones y comportamiento
+Requeridos: P1, P2, P4, P5, P6 (≥1), P7 (≥1), Nombre, Empresa, Email.
+
+Email: formato válido.
+
+WhatsApp: si toggle Sí, Celular pasa a requerido.
+
+Limitar P3 a máx. 3 opciones; P6 y P7 a máx. 2.
+
+Botones Siguiente/Finalizar deshabilitados hasta cumplir requisitos.
+
+Cargando con skeleton tras P1→P2 y P2→P3 (400–800 ms).
+
+Guardar estado en memoria del navegador durante la sesión (por si vuelve atrás).
+
+11) Métricas mínimas (event tracking)
+start_survey, complete_survey.
+
+step_time por pantalla (1, 2, 3).
+
+drop_off_step (1, 2 o 3).
+
+Selecciones clave: persona, evento, sectores, presupuesto, activación, pains, pipeline_3m, canal.
+
+CTR en Descargar, Enviar email, Agendar, Ver caso.
+
+12) Textos exactos (para copiar)
+Pantalla 0
+
+Título: Mazelab — Tech meets creativity.
+
+Subtítulo: Expertos en activaciones tecnológicas. IA + tendencias siempre on. Creativos y partner, con procesos pro.
+
+Promesa: Completa esto en 60 segundos y te regalamos 2 ideas audaces para tu próximo evento, con rangos y setup.
+
+Botón: Empezar ahora
+
+Pantalla 1
+
+P1 título: ¿Con qué perfil te identificas más?
+Opciones: Marketing / Brand (empresa); RRHH / Internas; Agencia BTL / Experiencial; Productora integral; Freelance / Consultor; Otro
+
+P2 título: ¿Qué tipo de eventos realizas con mayor frecuencia?
+Opciones: Grandes eventos; BTL; Fiestas de fin de año; Eventos internos; Stands; Congresos; Otro
+
+P3 título: Sectores (opcional pero recomendado)
+Nota: “Elige hasta 3.”
+Opciones: Corporativo (Marketing/Brand); Trade / Retail (PDV); RRHH / Interno; Salud & Farma; Educación; Gobierno & ONG; Entretenimiento & Deportes; Tecnología / B2B (Ferias & SaaS); Otro
+
+P4 título: ¿Cuántos proyectos manejas al mes?
+Opciones: 1–3; 4–8; 9–15; 16–25; 25+
+
+Botón: Siguiente
+
+Pantalla 2
+
+P5 título: Para tu proyecto típico, ¿cuánto asignas a ACTIVACIONES? (CLP)
+Etiquetas: < $500k; $500k–$1M; $1M–$1.5M; $1.5M–$2M; $2M–$5M; $5M+
+Ayuda dinámica (tarjeta, según rango):
+
+Soluciones que cumplen: Photo Point; Ruleta básica; Captura y entrega instantánea.
+
+Adaptación + innovación: Overlays a medida; IA generativa simple; Sensores básicos; Brazos robóticos demo.
+
+Diferenciación real: Hologramas interactivos; Body tracking; Avatares AI; Experiencias únicas.
+
+P6 título: ¿Qué tipo de activación tienes en mente? (elige hasta 2)
+Opciones: Entregable (foto/video descargable); Interactuar / jugar (tótems, sensores); Factor WOW (holo, robot, inmersión); Transmitir un mensaje/pilar (storytelling)
+Nota: “Si dudas, elige 2. Afinamos tus ideas con esto.”
+
+P7 título: Tus 2 principales dolores hoy (elige hasta 2)
+Opciones: Respuestas lentas (cotizaciones que nunca llegan); Presupuesto se dispara (precios poco claros, cambios de último minuto); Calidad no cumple (lo prometido ≠ lo entregado); Tiempos al límite (me estresa llegar a la hora); Proveedor poco confiable (se caen / llegan tarde); Comunicación confusa (cambios sin avisar); Otro
+
+Botón: Siguiente
+
+Pantalla 3
+
+Campos: Nombre y Apellido; Empresa; Email
+
+Toggle: ¿Podemos contactarte por WhatsApp? (Sí/No) → si Sí, Celular
+
+Selector: Canal preferido (Email / WhatsApp / Llamada / Reunión virtual)
+
+Checkbox: Quiero recibir tendencias y novedades
+
+Botón: Finalizar
+
+Cargando (tips, mostrar uno al azar):
+
+Luz dura al mediodía? Priorizamos activaciones anti-glare que siguen brillando.
+
+Público tímido? Ideas one-tap sin cámaras a la vista para disparar participación.
+
+Sin rigging? Llevamos el wow al suelo: ilusiones ópticas y volumetría sin colgar.
+
+Privacidad estricta? Procesamos on-device y damos QR opt-in sin datos.
+
+Flujo intermitente? Micro-activaciones <30s para captar en ráfagas sin filas.
+
+Espacio mínimo? Sets plegables que pasan de 2×2m a show en 90 segundos.
+
+Cierre (resultado):
+
+Título: Tus 2 ideas para empezar ya
+
+Sub: Ajustadas a tu perfil y rango. Te las enviamos por email.
+
+CTAs: Descargar resumen (PDF) · Enviarme por email · Agendar 15 min · Ver 1 caso de mi sector
+
+13) Consideraciones finales para desarrollo
+Rendimiento: todas las pantallas deben cargar ~instantáneo; “Cargando” sólo 400–800 ms con skeleton + 1 tip.
+
+Accesibilidad: navegación por teclado (←/→ para chips), focus visible, labels claros.
+
+Mobile-first: chips en 1 columna; evitar scroll excesivo (máx. 2 pantallas por paso).
+
+Mensajes de error breves bajo cada control (12px, color de alerta).
+
+Persistencia temporal: mantener respuestas si el usuario vuelve atrás.
+
+Privacidad: el email se usa para enviar el resumen y contacto comercial; mostrar nota discreta en Pantalla 3.
+
+

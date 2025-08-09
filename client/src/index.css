@@ -238,3 +238,198 @@
     opacity: 1; 
   }
 }
+
+/* Tech Effects and MazeMatch Styles */
+.tech-grid {
+  background-image: 
+    linear-gradient(rgba(1, 225, 83, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(1, 225, 83, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-move 10s linear infinite;
+}
+
+@keyframes grid-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* Glitch effect */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.glitch-text::before {
+  animation: glitch-1 0.5s infinite;
+  color: #01e153;
+  z-index: -1;
+}
+
+.glitch-text::after {
+  animation: glitch-2 0.5s infinite;
+  color: #00ff5f;
+  z-index: -2;
+}
+
+@keyframes glitch-1 {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-2px, -2px);
+    opacity: 0;
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(2px, 2px);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(-2px, 2px);
+    opacity: 0;
+  }
+}
+
+@keyframes glitch-2 {
+  0% {
+    clip-path: inset(65% 0 36% 0);
+    transform: translate(2px, -2px);
+    opacity: 0;
+  }
+  20% {
+    clip-path: inset(1% 0 65% 0);
+    transform: translate(-2px, 2px);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(85% 0 3% 0);
+    transform: translate(2px, -2px);
+    opacity: 0;
+  }
+}
+
+/* Tech Button */
+.tech-button {
+  @apply bg-[#01e153] text-black font-semibold px-6 py-3 rounded-lg transition-all relative overflow-hidden;
+  box-shadow: 0 0 20px rgba(1, 225, 83, 0.3);
+}
+
+.tech-button:hover {
+  box-shadow: 0 0 30px rgba(1, 225, 83, 0.5);
+  transform: translateY(-2px);
+}
+
+.tech-button:disabled {
+  @apply bg-gray-700 text-gray-400;
+  box-shadow: none;
+}
+
+.tech-button-secondary {
+  @apply bg-transparent text-[#01e153] font-semibold px-6 py-3 rounded-lg transition-all border border-[#01e153]/50;
+}
+
+.tech-button-secondary:hover {
+  @apply bg-[#01e153]/10;
+  box-shadow: 0 0 20px rgba(1, 225, 83, 0.2);
+}
+
+/* Tech Chip */
+.tech-chip {
+  @apply flex items-center px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg transition-all cursor-pointer;
+}
+
+.tech-chip:hover {
+  @apply border-[#01e153]/50 bg-gray-900/70;
+}
+
+.tech-chip.active {
+  @apply bg-[#01e153]/20 border-[#01e153] text-white;
+  box-shadow: 0 0 15px rgba(1, 225, 83, 0.2);
+}
+
+.tech-chip-small {
+  @apply flex items-center px-3 py-2 bg-gray-900/50 border border-gray-700 rounded-lg transition-all cursor-pointer text-sm;
+}
+
+.tech-chip-small:hover {
+  @apply border-[#01e153]/50 bg-gray-900/70;
+}
+
+.tech-chip-small.active {
+  @apply bg-[#01e153]/20 border-[#01e153] text-white;
+}
+
+/* Tech Input */
+.tech-input {
+  @apply w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-[#01e153] transition-all;
+}
+
+.tech-input:focus {
+  box-shadow: 0 0 10px rgba(1, 225, 83, 0.2);
+}
+
+/* Slider */
+.slider-tech {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+
+.slider-tech:hover {
+  opacity: 1;
+}
+
+.slider-tech::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #01e153;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(1, 225, 83, 0.5);
+}
+
+.slider-tech::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #01e153;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(1, 225, 83, 0.5);
+}
+
+/* Mouse trail effect */
+.mouse-trail {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #01e153, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: trail-fade 1s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes trail-fade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}

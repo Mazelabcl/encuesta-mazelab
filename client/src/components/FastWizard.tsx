@@ -1,0 +1,170 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import IntroScreen from "./IntroScreen";
+import ProfileScreen from "./ProfileScreen";
+import NeedsScreen from "./NeedsScreen";
+import ContactScreen from "./ContactScreen";
+import LoadingScreen from "./LoadingScreen";
+import ResultsScreen from "./ResultsScreen";
+import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+
+type Screen = "intro" | "profile" | "loading1" | "needs" | "loading2" | "contact" | "results";
+
+interface FormData {
+  profile?: any;
+  needs?: any;
+  contact?: any;
+}
+
+// Mouse trail effect
+function createMouseTrail(e: MouseEvent) {
+  const trail = document.createElement("div");
+  trail.className = "mouse-trail";
+  trail.style.left = e.clientX - 5 + "px";
+  trail.style.top = e.clientY - 5 + "px";
+  
+  const container = document.getElementById("mouse-trail-container");
+  if (container) {
+    container.appendChild(trail);
+    setTimeout(() => trail.remove(), 1000);
+  }
+}
+
+export default function FastWizard() {
+  const [currentScreen, setCurrentScreen] = useState<Screen>("intro");
+  const [formData, setFormData] = useState<FormData>({});
+  const { toast } = useToast();
+
+  // Add mouse trail effect
+  useEffect(() => {
+    let lastTime = 0;
+    const handleMouseMove = (e: MouseEvent) => {
+      const currentTime = Date.now();
+      if (currentTime - lastTime > 50) {
+        createMouseTrail(e);
+        lastTime = currentTime;
+      }
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    return () => document.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  // Track time per screen for analytics
+  useEffect(() => {
+    const startTime = Date.now();
+    return () => {
+      const timeSpent = Date.now() - startTime;
+      console.log(`Time on ${currentScreen}: ${timeSpent}ms`);
+    };
+  }, [currentScreen]);
+
+  const submitMutation = useMutation({
+    mutationFn: async (data: any) => {
+      const response = await fetch("/api/form-submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || "Error al enviar el formulario");
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      setCurrentScreen("results");
+      // Track conversion
+      console.log("Form submitted successfully");
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleProfileNext = (data: any) => {
+    setFormData(prev => ({ ...prev, profile: data }));
+    setCurrentScreen("loading1");
+  };
+
+  const handleNeedsNext = (data: any) => {
+    setFormData(prev => ({ ...prev, needs: data }));
+    setCurrentScreen("loading2");
+  };
+
+  const handleContactNext = (data: any) => {
+    const completeData = {
+      ...formData.profile,
+      ...formData.needs,
+      ...data,
+    };
+    
+    setFormData(prev => ({ ...prev, contact: data }));
+    submitMutation.mutate(completeData);
+  };
+
+  const handleRestart = () => {
+    setFormData({});
+    setCurrentScreen("intro");
+  };
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={currentScreen}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        className="min-h-screen"
+      >
+        {currentScreen === "intro" && (
+          <IntroScreen onNext={() => setCurrentScreen("profile")} />
+        )}
+        
+        {currentScreen === "profile" && (
+          <ProfileScreen 
+            onNext={handleProfileNext}
+            onBack={() => setCurrentScreen("intro")}
+          />
+        )}
+        
+        {currentScreen === "loading1" && (
+          <LoadingScreen onComplete={() => setCurrentScreen("needs")} />
+        )}
+        
+        {currentScreen === "needs" && (
+          <NeedsScreen 
+            onNext={handleNeedsNext}
+            onBack={() => setCurrentScreen("profile")}
+          />
+        )}
+        
+        {currentScreen === "loading2" && (
+          <LoadingScreen onComplete={() => setCurrentScreen("contact")} />
+        )}
+        
+        {currentScreen === "contact" && (
+          <ContactScreen 
+            onNext={handleContactNext}
+            onBack={() => setCurrentScreen("needs")}
+          />
+        )}
+        
+        {currentScreen === "results" && (
+          <ResultsScreen 
+            formData={formData}
+            onRestart={handleRestart}
+          />
+        )}
+      </motion.div>
+    </AnimatePresence>
+  );
+}

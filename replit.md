@@ -1,6 +1,6 @@
 # Overview
 
-This is a React-based form application for MazeLab's 2025 needs diagnosis system. The application presents users with a multi-step wizard to collect detailed information about their business requirements, project needs, and preferences. Built as a full-stack application with a modern React frontend and Express.js backend, it's designed to provide MazeLab with comprehensive client assessment data through an intuitive user experience.
+This is a React-based ultra-fast form application for MazeLab's 2025 needs diagnosis system. The application presents users with a 60-90 second survey that profiles clients, understands their needs, and delivers 2 custom activation ideas with pricing and setup details. Built as a full-stack application with a modern React frontend and Express.js backend, it features heavy tech aesthetics with glitch effects, mouse interactions, and creative visual elements that align with MazeLab's "Tech meets creativity" brand.
 
 # User Preferences
 
@@ -31,15 +31,20 @@ Preferred communication style: Simple, everyday language.
 - **Migrations**: Drizzle Kit configured for schema migrations with PostgreSQL dialect
 
 ## Form Structure
-The application implements a 6-step wizard flow:
-1. **Welcome Step**: Brand introduction and user onboarding
-2. **Contact Step**: Basic contact information collection
-3. **Company Profile**: Business focus and company size details
-4. **Project Requirements**: Client sectors, budget, and project specifications
-5. **Preferences**: Pain points, priorities, and communication preferences
-6. **Thank You**: Completion confirmation with next steps
+The application implements a streamlined 4-screen flow (60-90 seconds):
+1. **Screen 0 - Intro**: MazeLab tagline, promise, and start button
+2. **Screen 1 - Profile**: 4 quick questions about buyer persona, event type, sectors, and project volume
+3. **Screen 2 - Needs**: 3 questions about budget (slider), activation type, and pain points
+4. **Screen 3 - Contact**: Basic info and communication preferences
+5. **Result Screen**: 2 personalized activation ideas with pricing, setup details, and CTAs
 
-Each step includes validation, progress tracking, and smooth transitions with the ability to navigate backwards through completed steps.
+Features:
+- Ultra-fast completion (60-90 seconds)
+- Chip-based selection with icons
+- Dynamic budget helper cards
+- Loading skeleton with rotating tips (400-800ms)
+- Tech aesthetics with glitch effects, mouse trails, and creative animations
+- Immediate value delivery (2 ideas with ranges and KPIs)
 
 # External Dependencies
 

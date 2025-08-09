@@ -3,13 +3,13 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import FormPage from "@/pages/form";
+import FastWizard from "./components/FastWizard";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={FormPage} />
-      <Route component={FormPage} />
+      <Route path="/" component={FastWizard} />
+      <Route component={FastWizard} />
     </Switch>
   );
 }
