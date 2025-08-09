@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
+import jsPDF from 'jspdf';
 import { 
   Zap, TrendingUp, Users, Calendar, 
   ArrowRight, Download, Phone, RefreshCw,
@@ -14,6 +15,113 @@ interface ResultsScreenProps {
 
 export default function ResultsScreen({ formData, onRestart }: ResultsScreenProps) {
   const aiIdeas = formData.aiIdeas || [];
+
+  const generatePDF = () => {
+    const doc = new jsPDF();
+    
+    // Header
+    doc.setFontSize(20);
+    doc.setTextColor(1, 225, 83);
+    doc.text('MazeLab - Propuesta de Activación', 20, 30);
+    
+    doc.setFontSize(14);
+    doc.setTextColor(0, 0, 0);
+    doc.text('Tech meets Creativity', 20, 40);
+    
+    // Date
+    doc.setFontSize(10);
+    doc.setTextColor(100, 100, 100);
+    doc.text(`Fecha: ${new Date().toLocaleDateString('es-CL')}`, 20, 50);
+    
+    // Client info
+    doc.setFontSize(12);
+    doc.setTextColor(0, 0, 0);
+    doc.text('INFORMACIÓN DEL CLIENTE:', 20, 70);
+    
+    let yPos = 80;
+    if (formData.contact?.name) {
+      doc.text(`• Contacto: ${formData.contact.name}`, 25, yPos);
+      yPos += 8;
+    }
+    if (formData.contact?.company) {
+      doc.text(`• Empresa: ${formData.contact.company}`, 25, yPos);
+      yPos += 8;
+    }
+    if (formData.profile?.buyerPersona) {
+      doc.text(`• Rol: ${formData.profile.buyerPersona}`, 25, yPos);
+      yPos += 8;
+    }
+    if (formData.profile?.eventType) {
+      doc.text(`• Tipo de evento: ${formData.profile.eventType}`, 25, yPos);
+      yPos += 8;
+    }
+    if (formData.needs?.budget) {
+      doc.text(`• Presupuesto: ${formData.needs.budget} CLP`, 25, yPos);
+      yPos += 8;
+    }
+    
+    yPos += 10;
+    
+    // Ideas section
+    doc.setFontSize(14);
+    doc.setTextColor(1, 225, 83);
+    doc.text('PROPUESTAS DE ACTIVACIÓN:', 20, yPos);
+    yPos += 15;
+    
+    aiIdeas.forEach((idea: any, index: number) => {
+      if (yPos > 250) {
+        doc.addPage();
+        yPos = 30;
+      }
+      
+      // Idea title
+      doc.setFontSize(12);
+      doc.setTextColor(0, 0, 0);
+      doc.text(`${index + 1}. ${idea.title}`, 20, yPos);
+      yPos += 10;
+      
+      // Price
+      doc.setFontSize(10);
+      doc.setTextColor(1, 225, 83);
+      doc.text(`Inversión: ${idea.price}`, 25, yPos);
+      yPos += 8;
+      
+      // Setup
+      doc.setTextColor(100, 100, 100);
+      doc.text(`Setup: ${idea.setup}`, 25, yPos);
+      yPos += 8;
+      
+      // Description
+      doc.setTextColor(0, 0, 0);
+      const splitDescription = doc.splitTextToSize(idea.description, 160);
+      doc.text(splitDescription, 25, yPos);
+      yPos += splitDescription.length * 5 + 5;
+      
+      // KPIs
+      doc.setFontSize(9);
+      doc.setTextColor(100, 100, 100);
+      doc.text(`KPIs: ${idea.kpis}`, 25, yPos);
+      yPos += 15;
+    });
+    
+    // Footer
+    if (yPos > 230) {
+      doc.addPage();
+      yPos = 30;
+    }
+    
+    doc.setFontSize(10);
+    doc.setTextColor(1, 225, 83);
+    doc.text('¿Listo para hacer tu evento inolvidable?', 20, yPos + 20);
+    doc.setTextColor(0, 0, 0);
+    doc.text('Contáctanos para coordinar tu activación:', 20, yPos + 30);
+    doc.text('📱 WhatsApp: +56 9 9138 3215', 20, yPos + 40);
+    doc.text('📅 Calendly: https://calendly.com/aldoml', 20, yPos + 50);
+    doc.text('💼 10% de descuento en tu primera activación', 20, yPos + 60);
+    
+    // Save the PDF
+    doc.save(`MazeLab-Propuesta-${formData.contact?.company || 'Cliente'}-${new Date().toISOString().split('T')[0]}.pdf`);
+  };
   
   useEffect(() => {
     // Trigger confetti celebration
@@ -219,19 +327,27 @@ export default function ResultsScreen({ formData, onRestart }: ResultsScreenProp
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.button
+            <motion.a
+              href="https://calendly.com/aldoml"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="tech-button px-8 py-3 flex items-center justify-center gap-2 text-lg font-semibold"
+              className="tech-button px-8 py-3 flex items-center justify-center gap-2 text-lg font-semibold no-underline"
             >
               <Phone className="w-5 h-5" />
               Agendar llamada ahora
-            </motion.button>
+            </motion.a>
             
-            <button className="tech-button-secondary px-8 py-3 flex items-center justify-center gap-2">
+            <motion.button 
+              onClick={generatePDF}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="tech-button-secondary px-8 py-3 flex items-center justify-center gap-2"
+            >
               <Download className="w-5 h-5" />
               Descargar propuesta PDF
-            </button>
+            </motion.button>
           </div>
 
           <div className="mt-6 pt-6 border-t border-gray-700">

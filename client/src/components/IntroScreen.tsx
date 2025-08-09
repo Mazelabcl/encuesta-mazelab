@@ -122,9 +122,12 @@ export default function IntroScreen({ onNext }: IntroScreenProps) {
             </div>
           </motion.div>
 
-          {/* Gift text */}
-          <motion.p 
-            className="text-lg text-[#01e153] font-medium bg-black/50 backdrop-blur-sm rounded-lg p-4 border border-[#01e153]/30"
+          {/* Gift text - Clickeable */}
+          <motion.a 
+            href="https://wa.me/56991383215?text=%22Hola%20Manuela!%20Acabo%20de%20llenar%20el%20formulario%20me%20gustar%C3%ADa%20saber%20como%20funciona%20mi%2010%%20de%20descuento%22"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lg text-[#01e153] font-medium bg-black/50 backdrop-blur-sm rounded-lg p-4 border border-[#01e153]/30 block transition-all duration-300 hover:bg-[#01e153]/10 hover:border-[#01e153]/60 hover:scale-105 cursor-pointer"
             animate={{ 
               boxShadow: [
                 "0 0 20px rgba(1, 225, 83, 0.3)",
@@ -137,9 +140,11 @@ export default function IntroScreen({ onNext }: IntroScreenProps) {
               repeat: Infinity,
               ease: "easeInOut"
             }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
           >
-            🎁 Te regalamos un 10% de descuento y 2 ideas audaces para tu próximo evento, con rangos y setup
-          </motion.p>
+            🎁 Te regalamos un <span className="underline font-bold">10% de descuento</span> y 2 ideas audaces para tu próximo evento, con rangos y setup
+          </motion.a>
 
           {/* CTA Button - Ultra llamativo */}
           <motion.button
