@@ -1,0 +1,345 @@
+Formato de cada ficha (cómo leer este documento)
+Qué es: definición breve.
+
+Ideal para: tipos de evento/objetivo.
+
+Componentes y requisitos: hardware, software, personal, espacio, energía, conectividad.
+
+Setup / Operación / Desmontaje: tiempos orientativos.
+
+Throughput estimado: personas/hora (depende de flujo, staff y guion).
+
+Entregables & data: outputs (UGC, reportes), capturas de datos, privacidad.
+
+Branding & creatividad: puntos intervenibles.
+
+Variantes & add-ons: módulos opcionales.
+
+Riesgos & mitigaciones: luz, ruido, red, seguridad, compliance (Farma/Gob).
+
+KPIs sugeridos: métricas de éxito.
+
+Señales de complejidad/presupuesto: Bajo / Medio / Alto (referencial).
+
+1) Augmented Reality (AR) Solutions
+Qué es: desarrollo de WebAR/Apps y filtros (Snap/TikTok/Instagram, Banuba, 8th Wall) para visualizaciones 3D, filtros, y experiencias interactivas in-situ o remotas. Incluye cazas AR, customización de productos y storytelling interactivo.
+Ideal para: lanzamientos, demostración de producto, dinámicas exploratorias, OOH extendido.
+Componentes y requisitos: motor WebAR/app, assets 3D, hosting; señal Wi-Fi/4G estable; 1–2 operadores; señalética y QR.
+Setup / Operación / Desmontaje: 2–6 h / continuo / 1–3 h.
+Throughput estimado: 120–300 p/h (self-service en móviles).
+Entregables & data: URLs, capturas, analíticas de uso; cumplimiento de permisos de cámara; política de datos.
+Branding & creatividad: interfaz, marcos, escenas 3D, copy, CTAs.
+Variantes & add-ons: AR Treasure Hunt, AR Product Customization, AR Storytelling.
+Riesgos & mitigaciones: baja luz → usar marcadores/brillos; red débil → assets comprimidos/precarga; privacidad móvil.
+KPIs sugeridos: sesiones AR, dwell time, conversión a acción.
+Complejidad/presupuesto: Medio–Alto.
+
+2) Artificial Intelligence (AI) Applications
+Qué es: experiencias con imágenes/videos/arte/música generativa, análisis en tiempo real y personalización, incluyendo “AI-driven recomendaciones” y displays de sentimiento.
+Ideal para: hubs de innovación, keynotes, stands con contenido vivo.
+Componentes y requisitos: estaciones con GPU/edge, pantallas LED, micros; internet recomendado; 1–2 operadores.
+Setup / Operación / Desmontaje: 3–6 h / continuo / 2–4 h.
+Throughput estimado: 60–180 p/h (según latencia de modelo).
+Entregables & data: piezas generadas, dashboards de uso; tratamiento de datos anónimo cuando aplique.
+Branding & creatividad: prompts, estilos, overlay de marca.
+Variantes & add-ons: música/visuals en vivo, sentiment wall.
+Riesgos & mitigaciones: latencia → colas y pre-renders; sesgos → prompts curados; red → caché local.
+KPIs sugeridos: piezas generadas, share rate, dwell time.
+Complejidad/presupuesto: Medio–Alto.
+
+3) AI Avatar Interactions
+Qué es: avatares parlantes en tótems táctiles para guiar, responder FAQs y contar historias; multilenguaje.
+Ideal para: stands informativos, recorridos guiados, onboarding.
+Componentes y requisitos: tótem táctil, mic/speaker, render avatar, NLU; internet estable; 1 operador.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 100–250 p/h (interacción breve).
+Entregables & data: logs de preguntas, FAQs más usadas.
+Branding & creatividad: personaje, voz, guion, interfaz.
+Variantes & add-ons: Embajador virtual, Asistente multilenguaje, Personaje narrativo.
+Riesgos & mitigaciones: ruido → auriculares direccionales; privacidad de voz; fallback offline (FAQ estático).
+KPIs sugeridos: interacciones/ hora, satisfacción.
+Complejidad/presupuesto: Medio.
+
+4) Virtual Events Platforms
+Qué es: plataformas personalizadas para eventos virtuales/híbridos, con control de acceso, stands virtuales, streaming y soporte.
+Ideal para: híbridos corporativos, conferencias remotas.
+Componentes y requisitos: hosting, CMS, player, rooms; soporte técnico.
+Setup / Operación / Desmontaje: 2–6 semanas / días / 1–3 días.
+Throughput estimado: ilimitado (online).
+Entregables & data: métricas completas, grabaciones.
+Branding & creatividad: look&feel, gamificación, rutas.
+Variantes & add-ons: gamified envs, VR lounges.
+Riesgos & mitigaciones: picos de tráfico; soporte 24/7.
+KPIs sugeridos: MAU, watch time, engagement.
+Complejidad/presupuesto: Alto.
+
+5) Photo Studios & Interactive Booths
+Qué es: estudios fotográficos con DSLR, luces, impresión instantánea, GIF, chroma key y totems táctiles.
+Ideal para: fiestas, congresos, retail, HR.
+Componentes y requisitos: cámaras, flashes/LED, fondo, impresoras; 10–20 A; internet opcional; 2–3 operadores.
+Setup / Operación / Desmontaje: 3–6 h / continuo / 2–4 h.
+Throughput estimado: 120–300 p/h (según formato).
+Entregables & data: fotos/GIF, prints, QR, consentimiento.
+Branding & creatividad: marcos, fondos, props, landing.
+Variantes & add-ons: 360° booth, GIF, Green Screen.
+Riesgos & mitigaciones: luz dura → difusores; filas → doble estación.
+KPIs sugeridos: piezas UGC, tasa de descarga.
+Complejidad/presupuesto: Bajo–Medio.
+
+6) FaceSwap con IA
+Qué es: intercambio de rostro con IA, integrado a photo booth/estudio para resultados instantáneos.
+Ideal para: deportes, cine/series, educación temática.
+Componentes y requisitos: estación IA, cámara, pantalla; internet recomendado; 1–2 operad.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 80–180 p/h (según latencia).
+Entregables & data: imagen/video final; consentimiento imagen.
+Branding & creatividad: plantillas, personajes, copy.
+Variantes & add-ons: Celebrity FaceSwap, Históricos, Avatar Creation.
+Riesgos & mitigaciones: ética/uso de imagen; colas → preprocesamiento.
+KPIs sugeridos: shares, dwell.
+Complejidad/presupuesto: Medio.
+
+7) Photo Mosaics
+Qué es: fotos individuales que forman un mosaico digital/físico con la marca, alimentado por capturas o hashtags.
+Ideal para: corporativos masivos, HR engagement.
+Componentes y requisitos: software mosaico, impresión opcional, displays; 1–2 operad.; internet si integra redes.
+Setup / Operación / Desmontaje: 3–6 h / 1–3 días / 2–4 h.
+Throughput estimado: 150–300 p/h (entrada fotos).
+Entregables & data: arte final (digital/impreso), métricas de contribución.
+Branding & creatividad: forma, plantillas, storytelling.
+Variantes & add-ons: Muro digital en vivo, Mosaico de hashtags, Estructura 3D.
+Riesgos & mitigaciones: internet → buffer local; montaje físico seguro.
+KPIs sugeridos: % participación, impresiones sociales.
+Complejidad/presupuesto: Medio.
+
+8) AI-Generated Art Installations
+Qué es: estaciones donde asistentes generan arte con IA (individual y colectivo) proyectado y/o impreso.
+Ideal para: museos, marcas creativas, educación.
+Componentes y requisitos: PCs/edge, pantallas/proyectores, interfaz; internet opcional; 1–2 operad.
+Setup / Operación / Desmontaje: 3–6 h / continuo / 2–4 h.
+Throughput estimado: 60–150 p/h.
+Entregables & data: artes digitales, prints, mosaico final.
+Branding & creatividad: prompts guiados, estilos de marca.
+Variantes & add-ons: proyección viva, escultura colaborativa/3D.
+Riesgos & mitigaciones: contenido inapropiado → filtros; latencia → colas.
+KPIs sugeridos: piezas generadas, tiempo medio.
+Complejidad/presupuesto: Medio–Alto.
+
+9) Glambot Cinematic Experiences
+Qué es: brazo robótico con cámara de alta velocidad para videos slow-motion con edición inmediata y branding/efectos.
+Ideal para: alfombras rojas, lanzamientos, fiestas premium.
+Componentes y requisitos: robot + cámara, luces, área segura; 3–5 staff; vallado.
+Setup / Operación / Desmontaje: 6–10 h / slots / 4–6 h.
+Throughput estimado: 40–80 p/h (por coreografía).
+Entregables & data: video branded, share instantáneo.
+Branding & creatividad: backdrops temáticos, iluminación sincronizada, AR overlays.
+Riesgos & mitigaciones: seguridad perimetral; rigging si aplica; seguros.
+KPIs sugeridos: vistas, UGC, PR.
+Complejidad/presupuesto: Alto.
+
+10) Hashtag Stations
+Qué es: monitoreo en tiempo real de hashtags (IG) para mostrar/imprimir contenido con marcos y logos.
+Ideal para: social hubs, concursos UGC.
+Componentes y requisitos: kiosk + software, displays/impresora; internet estable; 1 operador.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 120–300 p/h (visualización), 60–120 p/h (impresión).
+Entregables & data: feed moderado, prints; reglas de concurso.
+Branding & creatividad: marcos, skins, templates.
+Variantes & add-ons: concursos, live feeds, mosaico desde hashtags.
+Riesgos & mitigaciones: moderación; política de datos.
+KPIs sugeridos: posts con hashtag, alcance social.
+Complejidad/presupuesto: Bajo–Medio.
+
+11) Holographic Displays
+Qué es: soluciones de hologramas (Holobox, fans, proyección) para 3D sin gafas.
+Ideal para: wow product, keynotes, vitrinas.
+Componentes y requisitos: display, media server; luz controlada; 1–2 operad.; posible rigging.
+Setup / Operación / Desmontaje: 4–10 h / slots / 3–6 h.
+Throughput estimado: continuo (vista pública).
+Entregables & data: loops 3D; posible interacción.
+Branding & creatividad: guion 3D, assets, casing.
+Variantes & add-ons: presentaciones interactivas, product holograms, performances.
+Riesgos & mitigaciones: luz ambiente; seguridad eléctrica; rigging.
+KPIs sugeridos: dwell, leads generados.
+Complejidad/presupuesto: Medio–Alto.
+
+12) Instaclip Video Booths
+Qué es: captura de video dinámica tipo Glambot portátil, slow-mo, edición instantánea y efectos.
+Ideal para: conciertos, fiestas, ferias.
+Componentes y requisitos: cámara gimbal, luces, estación edición; 2–3 staff; internet opcional.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 80–160 p/h.
+Entregables & data: videos branded, landing de descarga.
+Branding & creatividad: filtros/temas personalizables.
+Variantes & add-ons: highlights reel al cierre, grupos.
+Riesgos & mitigaciones: sonido/iluminación; flujo de colas.
+KPIs sugeridos: UGC, tasa de descarga.
+Complejidad/presupuesto: Medio.
+
+13) InstaTattoo Printing
+Qué es: tatuajes temporales impresos al instante con diseños custom.
+Ideal para: festivales, retail, stands juveniles.
+Componentes y requisitos: impresora tattoos, tótem diseño; 1–2 operad.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 100–200 p/h.
+Entregables & data: tattoos, opcional AR tattoo.
+Branding & creatividad: librería de diseños, co-creación.
+Variantes & add-ons: AR tattoos, retos coleccionables.
+Riesgos & mitigaciones: higiene; alergias (materiales).
+KPIs sugeridos: #tatuajes, posts AR.
+Complejidad/presupuesto: Bajo–Medio.
+
+14) Message Booths
+Qué es: módulo para mensajes manuscritos convertidos en boomerangs/animaciones y muros digitales.
+Ideal para: HR, causas, aniversarios.
+Componentes y requisitos: tableta/cámara, pantalla/ proyector; 1 operador.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 80–150 p/h.
+Entregables & data: boomerangs, muro digital, cápsula del tiempo.
+Branding & creatividad: papelería/overlays, hashtag.
+Variantes & add-ons: animaciones de trazos, proyección, libro final.
+Riesgos & mitigaciones: moderación de contenido.
+KPIs sugeridos: mensajes, vistas muro.
+Complejidad/presupuesto: Bajo–Medio.
+
+15) X-ray Chroma Effects
+Qué es: efecto creativo con chroma key que “revela” mundos alternos o transformaciones al interactuar.
+Ideal para: lanzamientos, educación, storytelling.
+Componentes y requisitos: fondo chroma, cámara, keyer; 2 operad.
+Setup / Operación / Desmontaje: 3–5 h / continuo / 2–3 h.
+Throughput estimado: 80–140 p/h.
+Entregables & data: clips/ fotos transformadas.
+Branding & creatividad: mundos ocultos, historias, personajes.
+Variantes & add-ons: narrativa interactiva, props.
+Riesgos & mitigaciones: iluminación uniforme; seguridad de cables.
+KPIs sugeridos: tiempo en experiencia, shares.
+Complejidad/presupuesto: Medio.
+
+16) Multicam Setups (Bullet Time)
+Qué es: arreglo multicámara para efecto “bullet time/Matrix” con GIF/clip 360°.
+Ideal para: showstoppers, deportes, gaming.
+Componentes y requisitos: 8–24 cámaras, rig, controlador, luces; 3–5 staff; espacio circular.
+Setup / Operación / Desmontaje: 6–12 h / slots / 4–6 h.
+Throughput estimado: 40–90 p/h.
+Entregables & data: GIF/clip shareable; microsite.
+Branding & creatividad: set temático, props, efectos.
+Variantes & add-ons: fondos dinámicos, vestuario, efectos luz.
+Riesgos & mitigaciones: footprint; electricidad; seguridad.
+KPIs sugeridos: reproducciones, UGC.
+Complejidad/presupuesto: Alto.
+
+17) Interactive Walls & Games
+Qué es: muros programables y juegos con sensores/botones para competencia y engagement.
+Ideal para: stands, ferias, deportes, retail.
+Componentes y requisitos: estructura, botones/sensores, pantalla, PC; 1–2 operad.
+Setup / Operación / Desmontaje: 3–6 h / continuo / 2–3 h.
+Throughput estimado: 120–240 p/h.
+Entregables & data: puntajes, rankings; opcional lead capture.
+Branding & creatividad: skins, UI, sonidos.
+Variantes & add-ons: gesture games, leaderboard, premios.
+Riesgos & mitigaciones: seguridad física; cableado.
+KPIs sugeridos: partidas/h, tiempo medio.
+Complejidad/presupuesto: Bajo–Medio.
+
+18) Virtual Reality (VR) Experiences
+Qué es: experiencias VR (demos, juegos, recorridos), incl. espacios de networking VR.
+Ideal para: educación inmersiva, demos producto complejas.
+Componentes y requisitos: visores, PCs, tracking; 2 operad.; área libre.
+Setup / Operación / Desmontaje: 3–6 h / slots / 2–4 h.
+Throughput estimado: 20–60 p/h por estación (según duración).
+Entregables & data: videos “third-person”, reportes.
+Branding & creatividad: escenas, UI, tutorial.
+Variantes & add-ons: simuladores, XR mixto.
+Riesgos & mitigaciones: mareo; higiene; señal.
+KPIs sugeridos: sesiones, tiempo medio.
+Complejidad/presupuesto: Medio–Alto.
+
+19) Fake Out-of-Home (OOH) Experiences
+Qué es: espectáculo urbano mediante projection mapping y AR OOH para hackear atención pública.
+Ideal para: PR stunts, lanzamientos masivos.
+Componentes y requisitos: proyectores/rigging, permisos, creatividades AR; 4–8 staff.
+Setup / Operación / Desmontaje: días / horas / horas–días.
+Throughput estimado: miles de impresiones.
+Entregables & data: clips hero, cobertura, analíticas AR.
+Branding & creatividad: storytelling urbano, hotspots AR.
+Variantes & add-ons: mapping arquitectónico, filtros sociales.
+Riesgos & mitigaciones: permisos/seguridad; luz ambiente.
+KPIs sugeridos: PR reach, views.
+Complejidad/presupuesto: Alto.
+
+Servicios NUEVOS (agregados)
+N1) Muro Interactivo (2×2 m, 6 botones + pantalla central)
+Qué es: estructura 2×2 m con seis botones físicos alrededor de una pantalla central. Al pulsar, la pantalla cambia de contenido (specs de producto, minijuegos, trivias, videos).
+Ideal para: stands con poco espacio, formación de producto, retail demo.
+Componentes y requisitos: estructura modular 2×2 m, 6 botones iluminados (retrofeedback), pantalla 43–55", miniPC; audio opcional; 1 operador.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 200–400 p/h (interacciones cortas de 10–20 s).
+Entregables & data: clics por botón, dwell time, ranking de módulos vistos; export CSV.
+Branding & creatividad: skin frontal, UI de menú, sonido/animaciones, “easter eggs”.
+Variantes & add-ons: modo “Docente” (recorrido guiado), Quiz con premios, Lead capture al finalizar.
+Riesgos & mitigaciones: ruido alto → feedback visual; accesibilidad (altura 0.8–1.2 m); plan B sin internet.
+KPIs sugeridos: interacciones totales, % módulos completados, leads.
+
+N2) Action Figure con IA (Tótem 55" + cámara)
+Qué es: captura foto y genera una figura de acción digital del asistente dentro de una caja coleccionable con diseño del evento (overlay/3D).
+Ideal para: gaming, cine/comics, lanzamientos de producto.
+Componentes y requisitos: tótem 55" táctil, cámara alta, PC con modelo generativo, impresora opcional; 1–2 operadores; internet recomendado (edge posible).
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 60–120 p/h (según latencia/render).
+Entregables & data: imagen 1080–4K + QR descarga; impresión postcard/sticker opcional.
+Branding & creatividad: diseño de caja (marca, claims), rarezas (N° serie), animaciones.
+Variantes & add-ons: packs temáticos (superhéroe, deporte, sci-fi), “loot drops” aleatorios, NFT opcional (si aplica).
+Riesgos & mitigaciones: consentimiento imagen; cola → colas dobles/colas virtuales; fallback con plantillas pre-render.
+KPIs sugeridos: piezas generadas, tasa de share, tiempo en módulo.
+Complejidad/presupuesto: Medio.
+
+N3) AI Identity (Character Builder temático)
+Qué es: similar a Action Figure pero con prompts abiertos por concepto de evento (p.ej., “gladiador griego”, “cyberpunk futurista”). Genera retratos estilizados coherentes con la temática.
+Ideal para: eventos temáticos, cultura/pop, educación.
+Componentes y requisitos: tótem/captura, modelo generativo afinado con style presets, biblioteca de prompts por evento; 1–2 operadores.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 50–120 p/h (según complejidad de estilo).
+Entregables & data: retrato estilizado (PNG/JPG), galería temática online.
+Branding & creatividad: “sets” de estilos (x5–x8), marco de marca, copy narrativo.
+Variantes & add-ons: Duetos (2 personas), Story Card con mini lore, impresión fine-art.
+Riesgos & mitigaciones: moderación de prompts; calibración de tonos de piel; compliance (Farma/Gob) con filtros y preaprobación.
+KPIs sugeridos: % elección estilo, shares, satisfacción.
+
+N4) Sketchbot (minibrazos robóticos que dibujan)
+Qué es: robots de trazo que dibujan retratos tipo sketch/caricatura a partir de una foto. El asistente se lleva el dibujo físico/digital.
+Ideal para: ferias creativas, HR, premium lounges.
+Componentes y requisitos: 1–2 minibrazos, cámaras, mesa estable, materiales (papel A5/A4, plumillas), PC de control; 1–2 operadores.
+Setup / Operación / Desmontaje: 2–4 h / continuo / 1–2 h.
+Throughput estimado: 20–40 p/h por brazo (según detalle).
+Entregables & data: sketch físico + archivo digital (QR).
+Branding & creatividad: papel con marca, marcos, estilos (realista, cartoon, blueprint).
+Variantes & add-ons: dedicatoria impresa, color selectivo, galería en pantalla.
+Riesgos & mitigaciones: seguridad (brazos cercados), tinta/insumos, backup de retratos.
+KPIs sugeridos: retratos/h, fila promedio, NPS.
+
+Notas transversales (para la IA de propuestas)
+Mapeo a objetivos:
+
+UGC rápido: Instaclip, Photo Booth, Hashtag Station, InstaTattoo.
+
+WOW premium: Glambot, Hologramas, Multicam, Sketchbot.
+
+Educación/storytelling: AR Solutions, AI Avatar, X-ray Chroma, Muro Interactivo.
+
+Personalización IA: FaceSwap, AI Art, Action Figure IA, AI Identity.
+
+Colectivo/colaborativo: Photo Mosaic, Message Booths.
+
+Híbrido/virtual: Virtual Events Platform, VR.
+
+Condiciones del venue:
+
+Sin internet confiable: priorizar experiencias offline-friendly (Instaclip, Mosaico local, Photo Booth, Muro Interactivo).
+
+Poco espacio: Muro Interactivo, InstaTattoo, Photo Booth compacto.
+
+Sin rigging permitido: holograma tipo Holobox/fans a nivel suelo, no aéreo.
+
+Compliance (Farma/Gob):
+
+Moderación de contenidos, consentimientos visibles, registro de flujos; sugerir modos offline y librerías preaprobadas.
