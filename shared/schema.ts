@@ -11,30 +11,28 @@ export const users = pgTable("users", {
 
 export const formSubmissions = pgTable("form_submissions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  contactInfo: json("contact_info").$type<{
-    firstName: string;
-    lastName: string;
-    email: string;
-    phone?: string;
-    company: string;
-    jobTitle?: string;
-  }>().notNull(),
-  companyProfile: json("company_profile").$type<{
-    businessFocus: string;
-    companySize: string;
-    industry?: string;
-    website?: string;
-  }>().notNull(),
-  projectRequirements: json("project_requirements").$type<{
-    clientSectors: string[];
-    budget: string;
-    projectDescription?: string;
-  }>().notNull(),
-  preferences: json("preferences").$type<{
-    painPoints: string[];
-    priorities: Record<string, string>;
-    contactPreference: string;
-  }>().notNull(),
+  // Contact Info
+  nombre: text("nombre").notNull(),
+  empresa: text("empresa").notNull(),
+  email: text("email").notNull(),
+  celular: text("celular").notNull(),
+  // Company Profile
+  companyFocus: json("company_focus").$type<string[]>().notNull(),
+  companySize: json("company_size").$type<string[]>().notNull(),
+  // Project Requirements
+  clientSectors: json("client_sectors").$type<string[]>().notNull(),
+  monthlyProjects: text("monthly_projects").notNull(),
+  budgetRange: text("budget_range").notNull(),
+  peakMonths: json("peak_months").$type<string[]>().notNull(),
+  activationType: json("activation_type").$type<string[]>().notNull(),
+  // Preferences
+  painPoints: json("pain_points").$type<string[]>().notNull(),
+  providerPriorities: json("provider_priorities").$type<string[]>().notNull(),
+  upcomingProjects: text("upcoming_projects"),
+  switchReasons: json("switch_reasons").$type<string[]>(),
+  communicationChannel: text("communication_channel").notNull(),
+  bestTimeToContact: text("best_time_to_contact").notNull(),
+  newsletter: text("newsletter").notNull(),
   submittedAt: timestamp("submitted_at").defaultNow().notNull(),
 });
 

@@ -39,8 +39,25 @@ export class MemStorage implements IStorage {
   async createFormSubmission(insertSubmission: InsertFormSubmission): Promise<FormSubmission> {
     const id = randomUUID();
     const submission: FormSubmission = {
-      ...insertSubmission,
       id,
+      nombre: insertSubmission.nombre,
+      empresa: insertSubmission.empresa,
+      email: insertSubmission.email,
+      celular: insertSubmission.celular,
+      companyFocus: insertSubmission.companyFocus,
+      companySize: insertSubmission.companySize,
+      clientSectors: insertSubmission.clientSectors,
+      monthlyProjects: insertSubmission.monthlyProjects,
+      budgetRange: insertSubmission.budgetRange,
+      peakMonths: insertSubmission.peakMonths,
+      activationType: insertSubmission.activationType,
+      painPoints: insertSubmission.painPoints,
+      providerPriorities: insertSubmission.providerPriorities,
+      upcomingProjects: insertSubmission.upcomingProjects,
+      switchReasons: insertSubmission.switchReasons,
+      communicationChannel: insertSubmission.communicationChannel,
+      bestTimeToContact: insertSubmission.bestTimeToContact,
+      newsletter: insertSubmission.newsletter,
       submittedAt: new Date(),
     };
     this.formSubmissions.set(id, submission);

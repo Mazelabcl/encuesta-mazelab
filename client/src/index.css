@@ -32,10 +32,13 @@
   --radius: 0.5rem;
 
   /* MazeLab brand colors */
-  --mazelab-primary: hsl(231 91% 66%);
-  --mazelab-accent: hsl(158 64% 52%);
-  --mazelab-light: hsl(248 10% 98%);
-  --mazelab-dark: hsl(221 39% 11%);
+  --mazelab-primary: #000000;
+  --mazelab-accent: #01e153;
+  --mazelab-light: hsl(0, 0%, 98%);
+  --mazelab-dark: hsl(0, 0%, 9%);
+  --mazelab-tech-bg: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  --mazelab-tech-glow: 0 0 20px rgba(1, 225, 83, 0.3);
+  --mazelab-tech-border: rgba(1, 225, 83, 0.4);
 
   /* Fonts */
   --font-sans: 'Inter', system-ui, sans-serif;
@@ -75,10 +78,121 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-sans);
+    font-family: 'Inter', system-ui, sans-serif;
   }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .step-transition {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .step-hidden {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .step-active {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  
+  .step-prev {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .custom-checkbox {
+    appearance: none;
+    background-color: white;
+    border: 2px solid hsl(var(--border));
+    border-radius: 6px;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .custom-checkbox:checked {
+    background-color: var(--mazelab-accent);
+    border-color: var(--mazelab-accent);
+    box-shadow: var(--mazelab-tech-glow);
+  }
+  
+  .custom-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--mazelab-primary);
+    font-size: 12px;
+    font-weight: bold;
+  }
+  
+  .custom-radio {
+    appearance: none;
+    background-color: white;
+    border: 2px solid hsl(var(--border));
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .custom-radio:checked {
+    border-color: var(--mazelab-accent);
+    box-shadow: var(--mazelab-tech-glow);
+  }
+  
+  .custom-radio:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--mazelab-accent);
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+  }
+  
+  .progress-bar {
+    background: linear-gradient(90deg, var(--mazelab-primary) 0%, var(--mazelab-accent) 100%);
+    box-shadow: var(--mazelab-tech-glow);
+  }
+  
+  .tech-bg {
+    background: var(--mazelab-tech-bg);
+    position: relative;
+  }
+  
+  .tech-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(1, 225, 83, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  .tech-border {
+    border: 1px solid var(--mazelab-tech-border);
+    box-shadow: var(--mazelab-tech-glow);
+  }
+  
+  .tech-glow {
+    box-shadow: var(--mazelab-tech-glow);
   }
 }
 

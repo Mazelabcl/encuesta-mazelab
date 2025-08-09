@@ -6,7 +6,7 @@ import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Form submission endpoint
-  app.post("/api/form-submission", async (req, res, next) => {
+  app.post("/api/form-submissions", async (req, res, next) => {
     try {
       const validatedData = insertFormSubmissionSchema.parse(req.body);
       const submission = await storage.createFormSubmission(validatedData);
