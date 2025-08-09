@@ -411,25 +411,53 @@
   box-shadow: 0 0 10px rgba(1, 225, 83, 0.5);
 }
 
-/* Mouse trail effect */
-.mouse-trail {
+/* Subtle mouse trail effect */
+.mouse-trail-subtle {
   position: fixed;
-  width: 10px;
-  height: 10px;
-  background: radial-gradient(circle, #01e153, transparent);
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, rgba(1, 225, 83, 0.3) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
-  animation: trail-fade 1s ease-out forwards;
+  animation: trail-fade-subtle 0.8s ease-out forwards;
   z-index: 9999;
 }
 
-@keyframes trail-fade {
+@keyframes trail-fade-subtle {
   0% {
-    opacity: 1;
-    transform: scale(1);
+    opacity: 0.5;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.2);
   }
   100% {
     opacity: 0;
-    transform: scale(3);
+    transform: scale(2);
+  }
+}
+
+/* Liquid effect on elements */
+.liquid-effect {
+  animation: liquid-ripple 0.6s ease-out;
+  transform-origin: center;
+}
+
+@keyframes liquid-ripple {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.02) rotate(-1deg);
+  }
+  50% {
+    transform: scale(1.01) rotate(1deg);
+  }
+  75% {
+    transform: scale(1.005) rotate(-0.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
   }
 }

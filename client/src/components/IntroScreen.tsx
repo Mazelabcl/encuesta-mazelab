@@ -57,22 +57,14 @@ export default function IntroScreen({ onNext }: IntroScreenProps) {
         className="max-w-3xl mx-auto px-6 text-center relative z-10"
       >
         {/* Logo */}
-        <motion.div 
-          className="mb-8"
-          animate={{ 
-            rotateY: [0, 360],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-        >
+        <div className="mb-8">
           <h1 className="text-6xl font-bold text-white mb-2">
             <span className="glitch-text" data-text="MazeLab">MazeLab</span>
           </h1>
-          <p className="text-[#01e153] text-lg font-medium">Tech meets Creativity</p>
-        </motion.div>
+          <p className="text-[#01e153] text-lg font-medium">
+            <span className="glitch-text" data-text="Tech meets Creativity">Tech meets Creativity</span>
+          </p>
+        </div>
 
         {/* Main content */}
         <motion.div

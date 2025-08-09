@@ -71,12 +71,12 @@ export default function ProfileScreen({ onNext, onBack }: ProfileScreenProps) {
     
     if (question.type === "single") {
       setAnswers(prev => ({ ...prev, [questionId]: value }));
-      // Auto-advance to next question
-      setTimeout(() => {
-        if (currentQuestion < questions.length - 1) {
+      // Auto-advance to next question ONLY if not last question
+      if (currentQuestion < questions.length - 1) {
+        setTimeout(() => {
           setCurrentQuestion(prev => prev + 1);
-        }
-      }, 300);
+        }, 300);
+      }
     } else {
       // Multiple selection
       setAnswers(prev => {
@@ -116,7 +116,17 @@ export default function ProfileScreen({ onNext, onBack }: ProfileScreenProps) {
     }
   };
 
-  const progress = ((currentQuestion + 1) / questions.length) * 100;
+  // Calculate progress based on answered questions, not current position
+  const getAnsweredCount = () => {
+    let count = 0;
+    if (answers.buyerPersona) count++;
+    if (answers.eventType.length > 0) count++;
+    if (answers.sectors.length > 0) count++;
+    if (answers.projectVolume) count++;
+    return count;
+  };
+  
+  const progress = (getAnsweredCount() / questions.length) * 100;
 
   return (
     <div className="min-h-screen bg-black tech-grid relative overflow-hidden flex items-center justify-center">
@@ -200,7 +210,8 @@ export default function ProfileScreen({ onNext, onBack }: ProfileScreenProps) {
                 Anterior
               </button>
 
-              {questions[currentQuestion].type === "multiple" && (
+              {(questions[currentQuestion].type === "multiple" || 
+                (questions[currentQuestion].type === "single" && currentQuestion === questions.length - 1)) && (
                 <button
                   onClick={handleNext}
                   disabled={!isCurrentQuestionAnswered()}

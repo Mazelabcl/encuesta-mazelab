@@ -17,17 +17,33 @@ interface FormData {
   contact?: any;
 }
 
-// Mouse trail effect
+// Subtle liquid mouse effect
 function createMouseTrail(e: MouseEvent) {
   const trail = document.createElement("div");
-  trail.className = "mouse-trail";
-  trail.style.left = e.clientX - 5 + "px";
-  trail.style.top = e.clientY - 5 + "px";
+  trail.className = "mouse-trail-subtle";
+  trail.style.left = e.clientX - 3 + "px";
+  trail.style.top = e.clientY - 3 + "px";
   
   const container = document.getElementById("mouse-trail-container");
   if (container) {
     container.appendChild(trail);
-    setTimeout(() => trail.remove(), 1000);
+    
+    // Add liquid ripple effect on nearby elements
+    const elements = document.querySelectorAll('.tech-button, .tech-chip');
+    elements.forEach(element => {
+      const rect = element.getBoundingClientRect();
+      const distance = Math.sqrt(
+        Math.pow(e.clientX - (rect.left + rect.width/2), 2) + 
+        Math.pow(e.clientY - (rect.top + rect.height/2), 2)
+      );
+      
+      if (distance < 150) {
+        element.classList.add('liquid-effect');
+        setTimeout(() => element.classList.remove('liquid-effect'), 600);
+      }
+    });
+    
+    setTimeout(() => trail.remove(), 800);
   }
 }
 
@@ -36,12 +52,13 @@ export default function FastWizard() {
   const [formData, setFormData] = useState<FormData>({});
   const { toast } = useToast();
 
-  // Add mouse trail effect
+  // Add subtle mouse trail effect with throttling
   useEffect(() => {
     let lastTime = 0;
     const handleMouseMove = (e: MouseEvent) => {
       const currentTime = Date.now();
-      if (currentTime - lastTime > 50) {
+      // Increased throttle for more subtle effect
+      if (currentTime - lastTime > 100) {
         createMouseTrail(e);
         lastTime = currentTime;
       }
