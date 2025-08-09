@@ -75,7 +75,7 @@ export default function IntroScreen({ onNext }: IntroScreenProps) {
           <h1 className="text-6xl font-bold text-white mb-2">
             <span className="glitch-mazelab" data-text="MazeLab">MazeLab</span>
           </h1>
-          <p className="text-[#01e153] text-lg font-medium">
+          <p className="text-[#01e153] text-2xl font-bold">
             <span className="glitch-tech" data-text="Tech meets Creativity">Tech meets Creativity</span>
           </p>
         </div>
@@ -87,7 +87,7 @@ export default function IntroScreen({ onNext }: IntroScreenProps) {
           transition={{ delay: 0.3 }}
           className="space-y-6"
         >
-          <h2 className="text-4xl font-bold text-white leading-tight">
+          <h2 className="text-3xl font-bold text-white leading-tight">
             Diagnóstico de Necesidades 2025
           </h2>
           

@@ -41,7 +41,7 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
 
   useEffect(() => {
     if (aiProcessing && showProgress) {
-      // AI Processing mode: 5 seconds with progress bar
+      // AI Processing mode: 7.5 seconds with progress bar
       const progressInterval = setInterval(() => {
         setProgress(prev => {
           if (prev >= 100) {
@@ -49,7 +49,7 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
             setTimeout(onComplete, 500); // Small delay after completion
             return 100;
           }
-          return prev + 2; // 100% in 5 seconds (2% every 100ms)
+          return prev + 1.33; // 100% in 7.5 seconds (1.33% every 100ms)
         });
       }, 100);
 
@@ -125,7 +125,8 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-40 rounded-full border-2 border-[#01e153]"
+              className="absolute inset-0 w-full h-full object-cover rounded-full border-2 border-[#01e153]"
+              style={{ mixBlendMode: 'screen', opacity: 0.9 }}
               onError={(e) => console.error('Video error:', e)}
             >
               <source src="/attached_assets/Loop%20AF_1754771904448.mp4" type="video/mp4" />

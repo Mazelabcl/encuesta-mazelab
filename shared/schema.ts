@@ -14,7 +14,7 @@ export const formSubmissions = pgTable("form_submissions", {
   // Screen 1 - Profile
   buyerPersona: text("buyer_persona").notNull(),
   eventType: text("event_type").notNull(),
-  sectors: json("sectors").$type<string[]>(),
+  sectors: json("sectors").$type<string[]>().notNull(),
   monthlyProjects: text("monthly_projects").notNull(),
   // Screen 2 - Needs
   budget: text("budget").notNull(),
