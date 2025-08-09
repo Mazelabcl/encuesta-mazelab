@@ -9,7 +9,7 @@ import ResultsScreen from "./ResultsScreen";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 
-type Screen = "intro" | "profile" | "loading1" | "needs" | "loading2" | "contact" | "results";
+type Screen = "intro" | "profile" | "needs" | "contact" | "loading" | "results";
 
 interface FormData {
   profile?: any;
@@ -108,12 +108,12 @@ export default function FastWizard() {
 
   const handleProfileNext = (data: any) => {
     setFormData(prev => ({ ...prev, profile: data }));
-    setCurrentScreen("loading1");
+    setCurrentScreen("needs");
   };
 
   const handleNeedsNext = (data: any) => {
     setFormData(prev => ({ ...prev, needs: data }));
-    setCurrentScreen("loading2");
+    setCurrentScreen("contact");
   };
 
   const handleContactNext = (data: any) => {
@@ -124,7 +124,12 @@ export default function FastWizard() {
     };
     
     setFormData(prev => ({ ...prev, contact: data }));
-    submitMutation.mutate(completeData);
+    setCurrentScreen("loading");
+    
+    // Simulate AI processing with 5-second delay
+    setTimeout(() => {
+      submitMutation.mutate(completeData);
+    }, 5000);
   };
 
   const handleRestart = () => {
@@ -153,10 +158,6 @@ export default function FastWizard() {
           />
         )}
         
-        {currentScreen === "loading1" && (
-          <LoadingScreen onComplete={() => setCurrentScreen("needs")} />
-        )}
-        
         {currentScreen === "needs" && (
           <NeedsScreen 
             onNext={handleNeedsNext}
@@ -164,14 +165,18 @@ export default function FastWizard() {
           />
         )}
         
-        {currentScreen === "loading2" && (
-          <LoadingScreen onComplete={() => setCurrentScreen("contact")} />
-        )}
-        
         {currentScreen === "contact" && (
           <ContactScreen 
             onNext={handleContactNext}
             onBack={() => setCurrentScreen("needs")}
+          />
+        )}
+        
+        {currentScreen === "loading" && (
+          <LoadingScreen 
+            onComplete={() => setCurrentScreen("results")}
+            showProgress={true}
+            aiProcessing={true}
           />
         )}
         

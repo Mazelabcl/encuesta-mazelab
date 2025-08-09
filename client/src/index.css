@@ -318,6 +318,139 @@
   }
 }
 
+/* MazeLab Glitch - Slower */
+.glitch-mazelab {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-mazelab::before,
+.glitch-mazelab::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.glitch-mazelab.glitch-active::before {
+  animation: glitch-mazelab-1 0.3s;
+  color: #01e153;
+  z-index: -1;
+}
+
+.glitch-mazelab.glitch-active::after {
+  animation: glitch-mazelab-2 0.3s;
+  color: #00ff5f;
+  z-index: -2;
+}
+
+@keyframes glitch-mazelab-1 {
+  0% {
+    clip-path: inset(30% 0 70% 0);
+    transform: translate(-1px, -1px);
+    opacity: 0;
+  }
+  50% {
+    clip-path: inset(80% 0 10% 0);
+    transform: translate(1px, 1px);
+    opacity: 0.8;
+  }
+  100% {
+    clip-path: inset(40% 0 50% 0);
+    transform: translate(-1px, 1px);
+    opacity: 0;
+  }
+}
+
+@keyframes glitch-mazelab-2 {
+  0% {
+    clip-path: inset(60% 0 30% 0);
+    transform: translate(1px, -1px);
+    opacity: 0;
+  }
+  50% {
+    clip-path: inset(5% 0 80% 0);
+    transform: translate(-1px, 1px);
+    opacity: 0.8;
+  }
+  100% {
+    clip-path: inset(70% 0 20% 0);
+    transform: translate(1px, -1px);
+    opacity: 0;
+  }
+}
+
+/* Typography Glitch for Tech meets Creativity */
+.glitch-tech {
+  position: relative;
+  display: inline-block;
+  transition: font-family 0.1s;
+}
+
+.glitch-tech.typography-glitch {
+  animation: typography-shift 0.8s ease-in-out;
+}
+
+@keyframes typography-shift {
+  0% {
+    font-family: inherit;
+    letter-spacing: normal;
+  }
+  10% {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    transform: skew(-2deg);
+  }
+  20% {
+    font-family: 'Arial Black', sans-serif;
+    letter-spacing: -1px;
+    transform: skew(1deg);
+  }
+  30% {
+    font-family: 'Times New Roman', serif;
+    letter-spacing: 3px;
+    transform: skew(-1deg);
+  }
+  40% {
+    font-family: 'Impact', sans-serif;
+    letter-spacing: 1px;
+    transform: skew(2deg);
+  }
+  50% {
+    font-family: 'Comic Sans MS', cursive;
+    letter-spacing: 0px;
+    transform: skew(-2deg);
+  }
+  60% {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 4px;
+    transform: skew(1deg);
+  }
+  70% {
+    font-family: 'Arial', sans-serif;
+    letter-spacing: -2px;
+    transform: skew(-1deg);
+  }
+  80% {
+    font-family: inherit;
+    letter-spacing: 1px;
+    transform: skew(0.5deg);
+  }
+  90% {
+    font-family: inherit;
+    letter-spacing: normal;
+    transform: skew(-0.5deg);
+  }
+  100% {
+    font-family: inherit;
+    letter-spacing: normal;
+    transform: skew(0deg);
+  }
+}
+
 /* Tech Button */
 .tech-button {
   @apply bg-[#01e153] text-black font-semibold px-6 py-3 rounded-lg transition-all relative overflow-hidden;

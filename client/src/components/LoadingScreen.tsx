@@ -5,6 +5,8 @@ import mazelabImage from "@assets/WhatsApp Image 2025-03-15 at 09.41.48_17547684
 
 interface LoadingScreenProps {
   onComplete: () => void;
+  showProgress?: boolean;
+  aiProcessing?: boolean;
 }
 
 const tips = [
@@ -30,25 +32,49 @@ const tips = [
   }
 ];
 
-export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
+export default function LoadingScreen({ onComplete, showProgress = false, aiProcessing = false }: LoadingScreenProps) {
   const [currentTip, setCurrentTip] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Rotate tips every 800ms
-    const tipInterval = setInterval(() => {
-      setCurrentTip(prev => (prev + 1) % tips.length);
-    }, 800);
+    if (aiProcessing && showProgress) {
+      // AI Processing mode: 5 seconds with progress bar
+      const progressInterval = setInterval(() => {
+        setProgress(prev => {
+          if (prev >= 100) {
+            clearInterval(progressInterval);
+            setTimeout(onComplete, 500); // Small delay after completion
+            return 100;
+          }
+          return prev + 2; // 100% in 5 seconds (2% every 100ms)
+        });
+      }, 100);
 
-    // Complete after 3.2 seconds (4 tips)
-    const completeTimeout = setTimeout(() => {
-      onComplete();
-    }, 3200);
+      // Rotate tips slower for AI processing
+      const tipInterval = setInterval(() => {
+        setCurrentTip(prev => (prev + 1) % tips.length);
+      }, 1500);
 
-    return () => {
-      clearInterval(tipInterval);
-      clearTimeout(completeTimeout);
-    };
-  }, [onComplete]);
+      return () => {
+        clearInterval(progressInterval);
+        clearInterval(tipInterval);
+      };
+    } else {
+      // Quick transition mode: 1.5 seconds
+      const tipInterval = setInterval(() => {
+        setCurrentTip(prev => (prev + 1) % tips.length);
+      }, 1500);
+
+      const completeTimeout = setTimeout(() => {
+        onComplete();
+      }, 1500);
+
+      return () => {
+        clearInterval(tipInterval);
+        clearTimeout(completeTimeout);
+      };
+    }
+  }, [onComplete, showProgress, aiProcessing]);
 
   return (
     <div className="min-h-screen bg-black relative overflow-hidden flex items-center justify-center">
@@ -125,8 +151,23 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           animate={{ opacity: [1, 0.5, 1] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
-          Procesando tu perfil
+          {aiProcessing ? "Generando ideas personalizadas con IA" : "Procesando tu perfil"}
         </motion.h2>
+
+        {/* Progress bar for AI processing */}
+        {showProgress && aiProcessing && (
+          <div className="mb-6">
+            <div className="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+              <motion.div
+                className="h-full bg-gradient-to-r from-[#01e153] to-[#00ff66] rounded-full"
+                initial={{ width: "0%" }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              />
+            </div>
+            <p className="text-sm text-gray-400 mt-2">{Math.round(progress)}% completado</p>
+          </div>
+        )}
 
         {/* Progress dots */}
         <div className="flex justify-center gap-2 mb-8">

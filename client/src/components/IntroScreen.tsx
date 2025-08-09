@@ -9,16 +9,30 @@ interface IntroScreenProps {
 export default function IntroScreen({ onNext }: IntroScreenProps) {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Glitch effect for text
+  // Glitch effects
   useEffect(() => {
-    const interval = setInterval(() => {
-      const glitchText = document.querySelector('.glitch-text');
-      if (glitchText) {
-        glitchText.classList.add('glitch-active');
-        setTimeout(() => glitchText.classList.remove('glitch-active'), 200);
+    // MazeLab glitch - slower
+    const mazelabInterval = setInterval(() => {
+      const mazelabText = document.querySelector('.glitch-mazelab');
+      if (mazelabText) {
+        mazelabText.classList.add('glitch-active');
+        setTimeout(() => mazelabText.classList.remove('glitch-active'), 300);
       }
-    }, 3000);
-    return () => clearInterval(interval);
+    }, 5000); // Slower - every 5 seconds
+
+    // Tech meets Creativity typography glitch
+    const techInterval = setInterval(() => {
+      const techText = document.querySelector('.glitch-tech');
+      if (techText) {
+        techText.classList.add('typography-glitch');
+        setTimeout(() => techText.classList.remove('typography-glitch'), 800);
+      }
+    }, 4000);
+
+    return () => {
+      clearInterval(mazelabInterval);
+      clearInterval(techInterval);
+    };
   }, []);
 
   return (
@@ -59,10 +73,10 @@ export default function IntroScreen({ onNext }: IntroScreenProps) {
         {/* Logo */}
         <div className="mb-8">
           <h1 className="text-6xl font-bold text-white mb-2">
-            <span className="glitch-text" data-text="MazeLab">MazeLab</span>
+            <span className="glitch-mazelab" data-text="MazeLab">MazeLab</span>
           </h1>
           <p className="text-[#01e153] text-lg font-medium">
-            <span className="glitch-text" data-text="Tech meets Creativity">Tech meets Creativity</span>
+            <span className="glitch-tech" data-text="Tech meets Creativity">Tech meets Creativity</span>
           </p>
         </div>
 
