@@ -6,6 +6,38 @@ import { generateActivationIdeas } from "./openai";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve video files from attached_assets
+  app.use('/attached_assets', (req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    next();
+  });
+
+  // Admin endpoints
+  app.get("/api/admin/submissions", async (req, res) => {
+    try {
+      const submissions = await storage.getAllFormSubmissions();
+      res.json(submissions);
+    } catch (error) {
+      console.error('Admin submissions error:', error);
+      res.status(500).json({ message: "Error fetching submissions" });
+    }
+  });
+
+  app.get("/api/admin/ai-config", async (req, res) => {
+    try {
+      const { getAIPrompt } = await import("./openai");
+      res.json({
+        prompt: getAIPrompt(),
+        model: "gpt-4o",
+        lastUpdated: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('AI config error:', error);
+      res.status(500).json({ message: "Error fetching AI config" });
+    }
+  });
+
   // Form submission endpoint
   app.post("/api/form-submissions", async (req, res, next) => {
     try {

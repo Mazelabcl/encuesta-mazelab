@@ -6,6 +6,15 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Serve attached assets with proper CORS and caching
+app.use('/attached_assets', express.static('attached_assets', {
+  maxAge: '1y',
+  setHeaders: (res) => {
+    res.set('Access-Control-Allow-Origin', '*');
+    res.set('Access-Control-Allow-Methods', 'GET');
+  }
+}));
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;

@@ -125,8 +125,10 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-30 rounded-full border-2 border-[#01e153]"
+              className="absolute inset-0 w-full h-full object-cover opacity-40 rounded-full border-2 border-[#01e153]"
+              onError={(e) => console.error('Video error:', e)}
             >
+              <source src="/attached_assets/Loop%20AF_1754771904448.mp4" type="video/mp4" />
               <source src="/attached_assets/Loop AF_1754771904448.mp4" type="video/mp4" />
             </video>
             

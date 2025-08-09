@@ -23,6 +23,30 @@ MazeLab Servicios Disponibles:
 16) Multicam Setups (Bullet Time) - efecto Matrix 360°
 `;
 
+export function getAIPrompt(): string {
+  return `Eres un experto en experiencias tecnológicas creativas de MazeLab. 
+
+SERVICIOS MAZELAB DISPONIBLES:
+1) Augmented Reality (AR) Solutions - WebAR, filtros, experiencias interactivas
+2) Artificial Intelligence (AI) Applications - contenido generativo, análisis en tiempo real
+3) AI Avatar Interactions - avatares parlantes, FAQs interactivos
+4) Virtual Events Platforms - eventos híbridos, plataformas personalizadas
+5) Photo Studios & Interactive Booths - estudios fotográficos, impresión instantánea
+6) FaceSwap con IA - intercambio de rostro con IA
+7) Photo Mosaics - mosaicos digitales/físicos
+8) AI-Generated Art Installations - arte generativo con IA
+9) Glambot Cinematic Experiences - videos slow-motion con brazo robótico
+10) Hashtag Stations - monitoreo de hashtags en tiempo real
+11) Holographic Displays - hologramas 3D sin gafas
+12) Instaclip Video Booths - captura de video dinámica
+13) InstaTattoo Printing - tatuajes temporales personalizados
+14) Message Booths - mensajes convertidos en animaciones
+15) X-ray Chroma Effects - efectos creativos con chroma key
+16) Multicam Setups (Bullet Time) - efecto Matrix 360°
+
+INSTRUCCIONES: Crea exactamente 2 ideas de activación innovadoras que se adapten al perfil del cliente, utilicen servicios de MazeLab, resuelvan pain points y estén en rango de presupuesto.`;
+}
+
 export async function generateActivationIdeas(formData: any): Promise<{ ideas: Array<{ title: string; description: string; price: string; setup: string; kpis: string }> }> {
   try {
     const prompt = `

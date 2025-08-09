@@ -205,7 +205,7 @@ export default function ContactScreen({ onNext, onBack }: ContactScreenProps) {
                 Cuéntanos más sobre algún proyecto (opcional)
               </label>
               <textarea
-                value={formData.newsletter}
+                value={formData.newsletter || ""}
                 onChange={(e) => handleInputChange("newsletter", e.target.value)}
                 className="tech-input min-h-[100px]"
                 placeholder="Tenemos un evento en marzo..."
