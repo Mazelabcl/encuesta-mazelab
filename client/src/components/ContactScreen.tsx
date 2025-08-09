@@ -16,8 +16,8 @@ export default function ContactScreen({ onNext, onBack }: ContactScreenProps) {
     company: "",
     email: "",
     phone: "",
-    preferredContact: "",
-    message: ""
+    preferredChannel: "",
+    newsletter: "si"
   });
 
   const [errors, setErrors] = useState<any>({});
@@ -39,8 +39,8 @@ export default function ContactScreen({ onNext, onBack }: ContactScreenProps) {
       newErrors.email = "Email inválido";
     }
     
-    if (!formData.preferredContact) {
-      newErrors.preferredContact = "Selecciona un método de contacto";
+    if (!formData.preferredChannel) {
+      newErrors.preferredChannel = "Selecciona un método de contacto";
     }
     
     setErrors(newErrors);
@@ -166,45 +166,47 @@ export default function ContactScreen({ onNext, onBack }: ContactScreenProps) {
 
             {/* Preferred Contact */}
             <div>
-              <label className="block text-sm text-gray-400 mb-2">
+              <label className="block text-sm text-white mb-2">
                 ¿Cómo prefieres que te contactemos? *
               </label>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 {[
                   { value: "email", label: "Email", icon: Mail },
                   { value: "phone", label: "Teléfono", icon: Phone },
-                  { value: "whatsapp", label: "WhatsApp", icon: MessageSquare }
+                  { value: "whatsapp", label: "WhatsApp", icon: MessageSquare },
+                  { value: "virtual", label: "Reunión Virtual", icon: User }
                 ].map((option) => {
                   const Icon = option.icon;
+                  const isSelected = formData.preferredChannel === option.value;
                   return (
                     <button
                       key={option.value}
-                      onClick={() => handleInputChange("preferredContact", option.value)}
+                      onClick={() => handleInputChange("preferredChannel", option.value)}
                       className={`
                         tech-chip-small py-3 flex flex-col items-center gap-1
-                        ${formData.preferredContact === option.value ? 'active' : ''}
+                        ${isSelected ? 'active' : ''}
                       `}
                     >
-                      <Icon className="w-5 h-5" />
-                      <span className="text-xs">{option.label}</span>
+                      <Icon className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-white'}`} />
+                      <span className={`text-xs ${isSelected ? 'text-white' : 'text-white'}`}>{option.label}</span>
                     </button>
                   );
                 })}
               </div>
-              {errors.preferredContact && (
-                <p className="text-red-500 text-sm mt-1">{errors.preferredContact}</p>
+              {errors.preferredChannel && (
+                <p className="text-red-500 text-sm mt-1">{errors.preferredChannel}</p>
               )}
             </div>
 
-            {/* Message */}
+            {/* Additional Info */}
             <div>
               <label className="block text-sm text-gray-400 mb-2">
                 <MessageSquare className="inline w-4 h-4 mr-1" />
-                Cuéntanos más sobre tu proyecto (opcional)
+                Cuéntanos más sobre algún proyecto (opcional)
               </label>
               <textarea
-                value={formData.message}
-                onChange={(e) => handleInputChange("message", e.target.value)}
+                value={formData.newsletter}
+                onChange={(e) => handleInputChange("newsletter", e.target.value)}
                 className="tech-input min-h-[100px]"
                 placeholder="Tenemos un evento en marzo..."
                 rows={3}

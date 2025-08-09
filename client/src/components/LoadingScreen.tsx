@@ -108,34 +108,99 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
       </div>
 
       <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
-        {/* MazeLab Image - Marketing Visual */}
+        {/* AI Processing Visual */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <div className="relative inline-block">
-            <motion.img
-              src={mazelabImage}
-              alt="MazeLab Tech Creativity"
-              className="w-64 h-64 object-cover rounded-2xl border-2 border-[#01e153]/50 shadow-2xl"
-              animate={{
-                boxShadow: [
-                  "0 0 30px rgba(1, 225, 83, 0.3)",
-                  "0 0 60px rgba(1, 225, 83, 0.5)",
-                  "0 0 30px rgba(1, 225, 83, 0.3)"
-                ]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
+          <div className="relative w-64 h-64 mx-auto">
+            {/* Central MazeLab Logo */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <motion.div
+                className="text-4xl font-bold text-white bg-gray-900/80 px-6 py-3 rounded-xl border border-[#01e153]/30"
+                animate={{
+                  boxShadow: [
+                    "0 0 20px rgba(1, 225, 83, 0.3)",
+                    "0 0 40px rgba(1, 225, 83, 0.6)",
+                    "0 0 20px rgba(1, 225, 83, 0.3)"
+                  ]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                MazeLab
+              </motion.div>
+            </div>
             
-            {/* Overlay effect */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl" />
+            {/* Rotating rings */}
+            {[...Array(3)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute inset-0 border-2 border-[#01e153]/20 rounded-full"
+                style={{
+                  width: `${(i + 1) * 80}px`,
+                  height: `${(i + 1) * 80}px`,
+                  margin: `${(3 - i) * 40}px auto`,
+                }}
+                animate={{
+                  rotate: 360,
+                  opacity: [0.2, 0.8, 0.2]
+                }}
+                transition={{
+                  rotate: {
+                    duration: 8 + i * 2,
+                    repeat: Infinity,
+                    ease: "linear"
+                  },
+                  opacity: {
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: i * 0.5
+                  }
+                }}
+              />
+            ))}
+            
+            {/* AI Data points */}
+            {[...Array(8)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute w-2 h-2 bg-[#01e153] rounded-full"
+                style={{
+                  top: "50%",
+                  left: "50%",
+                  transformOrigin: `0 ${100 + i * 20}px`,
+                }}
+                animate={{
+                  rotate: 360,
+                  scale: [0.5, 1.5, 0.5],
+                  opacity: [0.3, 1, 0.3]
+                }}
+                transition={{
+                  rotate: {
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "linear",
+                    delay: i * 0.2
+                  },
+                  scale: {
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: i * 0.3
+                  },
+                  opacity: {
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: i * 0.25
+                  }
+                }}
+              />
+            ))}
             
             {/* Tech corners */}
             <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-[#01e153]" />
