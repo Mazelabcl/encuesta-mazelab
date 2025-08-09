@@ -1,4 +1,7 @@
 import { type User, type InsertUser, type FormSubmission, type InsertFormSubmission } from "@shared/schema";
+import { users, formSubmissions } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -10,62 +13,46 @@ export interface IStorage {
   getAllFormSubmissions(): Promise<FormSubmission[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private formSubmissions: Map<string, FormSubmission>;
-
-  constructor() {
-    this.users = new Map();
-    this.formSubmissions = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
-  async createFormSubmission(insertSubmission: InsertFormSubmission): Promise<FormSubmission> {
-    const id = randomUUID();
-    const submission: FormSubmission = {
-      id,
-      buyerPersona: insertSubmission.buyerPersona,
-      eventType: insertSubmission.eventType,
-      sectors: insertSubmission.sectors,
-      monthlyProjects: insertSubmission.monthlyProjects,
-      budget: insertSubmission.budget,
-      activationTypes: insertSubmission.activationTypes,
-      painPoints: insertSubmission.painPoints,
-      name: insertSubmission.name,
-      company: insertSubmission.company,
-      email: insertSubmission.email,
-      phone: insertSubmission.phone,
-      preferredChannel: insertSubmission.preferredChannel,
-      newsletter: insertSubmission.newsletter,
-      submittedAt: new Date(),
-    };
-    this.formSubmissions.set(id, submission);
-    return submission;
+  async createFormSubmission(submission: InsertFormSubmission): Promise<FormSubmission> {
+    try {
+      const [created] = await db
+        .insert(formSubmissions)
+        .values(submission)
+        .returning();
+      return created;
+    } catch (error) {
+      console.error('Database error:', error);
+      throw new Error('Failed to save form submission');
+    }
   }
 
   async getFormSubmission(id: string): Promise<FormSubmission | undefined> {
-    return this.formSubmissions.get(id);
+    const [submission] = await db.select().from(formSubmissions).where(eq(formSubmissions.id, id));
+    return submission || undefined;
   }
 
   async getAllFormSubmissions(): Promise<FormSubmission[]> {
-    return Array.from(this.formSubmissions.values());
+    return await db.select().from(formSubmissions);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

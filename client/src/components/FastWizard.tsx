@@ -92,10 +92,11 @@ export default function FastWizard() {
       
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      // Store AI ideas in form data
+      setFormData(prev => ({ ...prev, aiIdeas: data.aiIdeas }));
       setCurrentScreen("results");
-      // Track conversion
-      console.log("Form submitted successfully");
+      console.log("Form submitted successfully with AI ideas:", data.aiIdeas);
     },
     onError: (error: Error) => {
       toast({
@@ -103,6 +104,8 @@ export default function FastWizard() {
         description: error.message,
         variant: "destructive",
       });
+      // Go back to contact screen on error
+      setCurrentScreen("contact");
     },
   });
 

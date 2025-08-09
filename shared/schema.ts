@@ -26,7 +26,9 @@ export const formSubmissions = pgTable("form_submissions", {
   email: text("email").notNull(),
   phone: text("phone"),
   preferredChannel: text("preferred_channel").notNull(),
-  newsletter: text("newsletter").notNull(),
+  newsletter: text("newsletter"),
+  // AI Generated Ideas
+  aiIdeas: json("ai_ideas").$type<any>(),
   // Metadata
   submittedAt: timestamp("submitted_at").defaultNow().notNull(),
 });

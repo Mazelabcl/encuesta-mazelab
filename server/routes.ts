@@ -2,23 +2,43 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertFormSubmissionSchema } from "@shared/schema";
+import { generateActivationIdeas } from "./openai";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Form submission endpoint
   app.post("/api/form-submissions", async (req, res, next) => {
     try {
+      console.log('Received form data:', req.body);
       const validatedData = insertFormSubmissionSchema.parse(req.body);
-      const submission = await storage.createFormSubmission(validatedData);
-      res.json({ success: true, submissionId: submission.id });
+      
+      // Generate AI ideas based on form data
+      const aiIdeas = await generateActivationIdeas(validatedData);
+      
+      // Add AI ideas to the submission
+      const submissionWithAI = {
+        ...validatedData,
+        aiIdeas
+      };
+      
+      const submission = await storage.createFormSubmission(submissionWithAI);
+      res.json({ 
+        success: true, 
+        submissionId: submission.id,
+        aiIdeas: aiIdeas.ideas 
+      });
     } catch (error) {
+      console.error('Form submission error:', error);
       if (error instanceof z.ZodError) {
         res.status(400).json({ 
           message: "Validation error", 
           errors: error.errors 
         });
       } else {
-        next(error);
+        res.status(500).json({
+          message: "Error al procesar el formulario",
+          error: error instanceof Error ? error.message : "Unknown error"
+        });
       }
     }
   });

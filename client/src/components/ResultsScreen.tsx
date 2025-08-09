@@ -13,6 +13,7 @@ interface ResultsScreenProps {
 }
 
 export default function ResultsScreen({ formData, onRestart }: ResultsScreenProps) {
+  const aiIdeas = formData.aiIdeas || [];
   
   useEffect(() => {
     // Trigger confetti celebration
@@ -50,67 +51,38 @@ export default function ResultsScreen({ formData, onRestart }: ResultsScreenProp
     return () => clearInterval(interval);
   }, []);
 
-  // Generate personalized ideas based on form data
-  const getPersonalizedIdeas = () => {
-    const budget = formData.needs?.budget || 1000000;
-    const activationType = formData.needs?.activationType || [];
-    
-    const ideas = [];
-    
-    // Idea 1: Based on budget and preferences
-    if (budget < 3000000) {
-      ideas.push({
-        title: "Experiencia AR Interactiva",
-        description: "Realidad aumentada personalizada para tu marca con gamificación",
-        price: "$1.500.000 - $2.500.000 CLP",
-        setup: "5-7 días",
-        kpis: ["300+ interacciones/día", "85% engagement rate", "Viralización en RRSS"],
-        features: ["App móvil personalizada", "Analytics en tiempo real", "Social sharing integrado"],
-        impact: "Alto",
-        roi: "3.2x"
-      });
-    } else {
-      ideas.push({
-        title: "Instalación Inmersiva 360°",
-        description: "Experiencia multisensorial con proyección mapping y sonido envolvente",
-        price: "$4.000.000 - $6.000.000 CLP",
-        setup: "10-14 días",
-        kpis: ["500+ visitantes/día", "92% satisfacción", "15min tiempo promedio"],
-        features: ["Mapping projection", "Sensores de movimiento", "Experiencia personalizada"],
-        impact: "Muy Alto",
-        roi: "4.5x"
-      });
+  // Use AI-generated ideas or fallback to default
+  const ideas = aiIdeas.length > 0 ? aiIdeas.map((idea: any) => ({
+    title: idea.title,
+    description: idea.description,
+    price: idea.price,
+    setup: idea.setup,
+    kpis: idea.kpis.split(', '),
+    features: ["Implementación profesional", "Soporte técnico 24/7", "Analytics avanzados"],
+    impact: "Alto",
+    roi: "3.5x"
+  })) : [
+    {
+      title: "Experiencia AR Interactiva",
+      description: "Realidad aumentada personalizada para tu marca con gamificación avanzada y elementos inmersivos.",
+      price: "CLP $1.500.000 - $2.500.000",
+      setup: "5-7 días",
+      kpis: ["300+ interacciones/día", "85% engagement rate", "Viralización en RRSS"],
+      features: ["App móvil personalizada", "Analytics en tiempo real", "Social sharing integrado"],
+      impact: "Alto",
+      roi: "3.2x"
+    },
+    {
+      title: "Photobooth AI Premium",
+      description: "Cabina fotográfica con IA que transforma a los usuarios en personajes únicos con efectos especiales.",
+      price: "CLP $800.000 - $1.500.000",
+      setup: "1-2 días",
+      kpis: ["200+ fotos/día", "90% sharing rate", "Base de datos calificada"],
+      features: ["Filtros con IA", "Branding completo", "Email marketing integrado"],
+      impact: "Medio-Alto",
+      roi: "2.8x"
     }
-    
-    // Idea 2: Based on pain points
-    if (activationType.includes("engagement")) {
-      ideas.push({
-        title: "Social Wall Gamificado",
-        description: "Pantalla LED gigante con integración de redes sociales y juegos",
-        price: "$2.000.000 - $3.500.000 CLP",
-        setup: "3-5 días",
-        kpis: ["1000+ posts generados", "Alcance 50K+", "Trending topic potencial"],
-        features: ["Hashtag tracking", "Concursos en vivo", "Premios instantáneos"],
-        impact: "Alto",
-        roi: "3.8x"
-      });
-    } else {
-      ideas.push({
-        title: "Photobooth AI Premium",
-        description: "Cabina fotográfica con IA que transforma a los usuarios en personajes",
-        price: "$800.000 - $1.500.000 CLP",
-        setup: "1-2 días",
-        kpis: ["200+ fotos/día", "90% sharing rate", "Base de datos calificada"],
-        features: ["Filtros con IA", "Branding completo", "Email marketing integrado"],
-        impact: "Medio-Alto",
-        roi: "2.8x"
-      });
-    }
-    
-    return ideas;
-  };
-
-  const ideas = getPersonalizedIdeas();
+  ];
 
   return (
     <div className="min-h-screen bg-black tech-grid relative overflow-hidden">

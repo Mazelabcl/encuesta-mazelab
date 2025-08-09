@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
-import mazelabImage from "@assets/WhatsApp Image 2025-03-15 at 09.41.48_1754768469016.jpeg";
+import { Sparkles, Brain, Zap } from "lucide-react";
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -11,24 +10,28 @@ interface LoadingScreenProps {
 
 const tips = [
   {
-    title: "MazeLab ha creado",
-    fact: "+500 experiencias tecnológicas",
-    detail: "En los últimos 3 años"
+    title: "Analizando tu perfil",
+    fact: "Identificando oportunidades únicas",
+    detail: "Basado en tu sector y objetivos",
+    icon: Brain
   },
   {
-    title: "Nuestros clientes incluyen",
-    fact: "Coca-Cola, Samsung, Movistar",
-    detail: "Y más de 100 marcas líderes"
+    title: "Generando ideas creativas",
+    fact: "Con tecnología de vanguardia",
+    detail: "AR, VR, AI y experiencias inmersivas",
+    icon: Zap
   },
   {
-    title: "Tecnología de punta",
-    fact: "AR, VR, AI, Hologramas",
-    detail: "Todo integrado en una experiencia"
+    title: "Calculando ROI personalizado",
+    fact: "Para maximizar tu inversión",
+    detail: "Basado en casos de éxito similares",
+    icon: Sparkles
   },
   {
-    title: "ROI promedio",
-    fact: "3.5x de retorno",
-    detail: "En engagement y conversión"
+    title: "Optimizando propuesta",
+    fact: "Ideas listas para implementar",
+    detail: "Con setup y KPIs definidos",
+    icon: Brain
   }
 ];
 
@@ -116,6 +119,17 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
           className="mb-8"
         >
           <div className="relative w-64 h-64 mx-auto">
+            {/* Background video */}
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover opacity-30 rounded-full border-2 border-[#01e153]"
+            >
+              <source src="/attached_assets/Loop AF_1754771904448.mp4" type="video/mp4" />
+            </video>
+            
             {/* Central MazeLab Logo */}
             <div className="absolute inset-0 flex items-center justify-center">
               <motion.div
@@ -253,7 +267,7 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
           ))}
         </div>
 
-        {/* Rotating tips - Marketing content */}
+        {/* AI Processing tips */}
         <motion.div
           key={currentTip}
           initial={{ opacity: 0, y: 20 }}
@@ -262,7 +276,10 @@ export default function LoadingScreen({ onComplete, showProgress = false, aiProc
           className="bg-gray-900/50 backdrop-blur-sm border border-[#01e153]/30 rounded-lg p-6"
         >
           <div className="flex items-start gap-3">
-            <Sparkles className="w-6 h-6 text-[#01e153] flex-shrink-0 mt-1" />
+            {(() => {
+              const IconComponent = tips[currentTip].icon;
+              return IconComponent ? <IconComponent className="w-6 h-6 text-[#01e153] flex-shrink-0 mt-1" /> : null;
+            })()}
             <div className="text-left">
               <p className="text-sm text-gray-400 mb-1">{tips[currentTip].title}</p>
               <p className="text-xl font-semibold text-white mb-1">{tips[currentTip].fact}</p>
