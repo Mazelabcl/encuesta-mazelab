@@ -1,151 +1,216 @@
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { Sparkles, Zap, Gift } from "lucide-react";
+import { useState, useEffect } from "react";
 
 interface IntroScreenProps {
   onNext: () => void;
 }
 
 export default function IntroScreen({ onNext }: IntroScreenProps) {
-  const [glitchText, setGlitchText] = useState("Tech meets creativity.");
-  
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Glitch effect for text
   useEffect(() => {
-    const glitchInterval = setInterval(() => {
-      const glitches = ["T3ch m33ts cr34t1v1ty.", "Tech meets creativity.", "T̸e̴c̷h̶ ̵m̴e̸e̴t̸s̴ ̷c̶r̸e̷a̴t̵i̸v̴i̷t̸y̷.̸"];
-      setGlitchText(glitches[Math.floor(Math.random() * glitches.length)]);
-      setTimeout(() => setGlitchText("Tech meets creativity."), 150);
-    }, 4000);
-    
-    return () => clearInterval(glitchInterval);
+    const interval = setInterval(() => {
+      const glitchText = document.querySelector('.glitch-text');
+      if (glitchText) {
+        glitchText.classList.add('glitch-active');
+        setTimeout(() => glitchText.classList.remove('glitch-active'), 200);
+      }
+    }, 3000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-black">
-      {/* Animated tech grid background */}
-      <div className="absolute inset-0 tech-grid opacity-20">
-        {Array.from({ length: 50 }).map((_, i) => (
+    <div className="min-h-screen bg-black tech-grid relative overflow-hidden flex items-center justify-center">
+      {/* Mouse trail container */}
+      <div id="mouse-trail-container" className="fixed inset-0 pointer-events-none z-50" />
+      
+      {/* Animated particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {[...Array(20)].map((_, i) => (
           <motion.div
             key={i}
-            className="tech-particle"
-            initial={{ opacity: 0 }}
+            className="absolute w-1 h-1 bg-[#01e153] rounded-full"
+            initial={{ 
+              x: Math.random() * window.innerWidth,
+              y: -10,
+              opacity: Math.random() 
+            }}
             animate={{ 
-              opacity: [0, 0.5, 0],
-              scale: [1, 1.2, 1],
+              y: window.innerHeight + 10,
+              opacity: [Math.random(), 0]
             }}
             transition={{
-              duration: 3,
+              duration: Math.random() * 10 + 10,
               repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-            style={{
-              position: 'absolute',
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              width: '2px',
-              height: '2px',
-              backgroundColor: '#01e153',
+              ease: "linear",
+              delay: Math.random() * 10
             }}
           />
         ))}
       </div>
 
-      <motion.div 
-        className="relative z-10 text-center px-8 max-w-3xl"
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        className="max-w-3xl mx-auto px-6 text-center relative z-10"
       >
         {/* Logo */}
         <motion.div 
           className="mb-8"
           animate={{ 
-            rotateZ: [0, 1, -1, 0],
+            rotateY: [0, 360],
           }}
           transition={{
-            duration: 4,
+            duration: 20,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: "linear"
           }}
         >
-          <h1 className="text-6xl md:text-8xl font-bold">
-            <span className="text-white">MAZE</span>
-            <span className="text-[#01e153] tech-glow">LAB</span>
+          <h1 className="text-6xl font-bold text-white mb-2">
+            <span className="glitch-text" data-text="MazeLab">MazeLab</span>
           </h1>
+          <p className="text-[#01e153] text-lg font-medium">Tech meets Creativity</p>
         </motion.div>
 
-        {/* Tagline with glitch effect */}
-        <motion.h2 
-          className="text-2xl md:text-3xl mb-4 font-mono text-white glitch-text"
-          data-text={glitchText}
-        >
-          {glitchText}
-        </motion.h2>
-
-        {/* Subclaim */}
-        <motion.p 
-          className="text-gray-400 text-lg mb-8"
+        {/* Main content */}
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
+          className="space-y-6"
         >
-          Expertos en activaciones tecnológicas. IA + tendencias siempre on. 
-          <br />
-          Creativos y partner, con procesos pro.
-        </motion.p>
-
-        {/* Promise */}
-        <motion.div 
-          className="bg-gray-900/50 backdrop-blur-sm border border-[#01e153]/30 rounded-lg p-6 mb-8"
-          initial={{ scale: 0.95, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          <p className="text-white text-xl">
-            <span className="text-[#01e153] font-bold">60 segundos</span> para completar
+          <h2 className="text-4xl font-bold text-white leading-tight">
+            Diagnóstico de Necesidades 2025
+          </h2>
+          
+          <p className="text-xl text-gray-300">
+            En solo <span className="text-[#01e153] font-bold">60 segundos</span> descubre 
+            las activaciones perfectas para tu próximo evento
           </p>
-          <p className="text-gray-300 mt-2">
-            Te regalamos <span className="text-[#01e153] font-semibold">2 ideas audaces</span> para tu próximo evento, 
-            con rangos y setup.
-          </p>
-        </motion.div>
 
-        {/* CTA Button */}
-        <motion.button
-          onClick={onNext}
-          className="tech-button group relative px-12 py-4 text-lg font-semibold"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-        >
-          <span className="relative z-10">Empezar ahora</span>
+          {/* Benefits */}
           <motion.div 
-            className="absolute inset-0 bg-[#01e153] rounded-lg opacity-20"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.2, 0.4, 0.2],
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+          >
+            <div className="bg-gray-900/50 backdrop-blur-sm border border-[#01e153]/30 rounded-lg p-4">
+              <Zap className="w-8 h-8 text-[#01e153] mx-auto mb-2" />
+              <p className="text-sm text-gray-300">Ultra rápido</p>
+              <p className="text-xs text-gray-500">60-90 segundos</p>
+            </div>
+            
+            <div className="bg-gray-900/50 backdrop-blur-sm border border-[#01e153]/30 rounded-lg p-4">
+              <Gift className="w-8 h-8 text-[#01e153] mx-auto mb-2" />
+              <p className="text-sm text-gray-300">10% Descuento</p>
+              <p className="text-xs text-gray-500">En tu primer proyecto</p>
+            </div>
+            
+            <div className="bg-gray-900/50 backdrop-blur-sm border border-[#01e153]/30 rounded-lg p-4">
+              <Sparkles className="w-8 h-8 text-[#01e153] mx-auto mb-2" />
+              <p className="text-sm text-gray-300">2 Ideas Audaces</p>
+              <p className="text-xs text-gray-500">Con rangos y setup</p>
+            </div>
+          </motion.div>
+
+          {/* Gift text */}
+          <motion.p 
+            className="text-lg text-[#01e153] font-medium bg-black/50 backdrop-blur-sm rounded-lg p-4 border border-[#01e153]/30"
+            animate={{ 
+              boxShadow: [
+                "0 0 20px rgba(1, 225, 83, 0.3)",
+                "0 0 40px rgba(1, 225, 83, 0.5)",
+                "0 0 20px rgba(1, 225, 83, 0.3)"
+              ]
             }}
             transition={{
               duration: 2,
               repeat: Infinity,
+              ease: "easeInOut"
             }}
-          />
-        </motion.button>
+          >
+            🎁 Te regalamos un 10% de descuento y 2 ideas audaces para tu próximo evento, con rangos y setup
+          </motion.p>
 
-        {/* Timer indicator */}
-        <motion.div 
-          className="mt-8 flex items-center justify-center gap-2 text-gray-500"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-        >
-          <i className="fas fa-clock"></i>
-          <span className="text-sm">Solo toma 60-90 segundos</span>
+          {/* CTA Button - Ultra llamativo */}
+          <motion.button
+            onClick={onNext}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className="relative group"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <motion.div
+              className="tech-button text-xl px-12 py-4 font-bold uppercase tracking-wider relative overflow-hidden"
+              animate={{
+                boxShadow: isHovered 
+                  ? "0 0 50px rgba(1, 225, 83, 0.8), 0 0 100px rgba(1, 225, 83, 0.4)"
+                  : "0 0 30px rgba(1, 225, 83, 0.5)"
+              }}
+            >
+              {/* Animated background effect */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-[#01e153] via-[#00ff5f] to-[#01e153]"
+                animate={{
+                  x: isHovered ? ["0%", "100%"] : "0%"
+                }}
+                transition={{
+                  duration: 1,
+                  repeat: isHovered ? Infinity : 0,
+                  ease: "linear"
+                }}
+                style={{ width: "200%" }}
+              />
+              
+              {/* Button text */}
+              <span className="relative z-10 flex items-center gap-3">
+                <Zap className="w-6 h-6" />
+                EMPEZAR AHORA
+                <Zap className="w-6 h-6" />
+              </span>
+
+              {/* Pulse rings */}
+              {isHovered && (
+                <>
+                  <motion.div
+                    className="absolute inset-0 border-2 border-[#01e153] rounded-lg"
+                    animate={{
+                      scale: [1, 1.2],
+                      opacity: [0.5, 0]
+                    }}
+                    transition={{
+                      duration: 1,
+                      repeat: Infinity,
+                      ease: "easeOut"
+                    }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 border-2 border-[#01e153] rounded-lg"
+                    animate={{
+                      scale: [1, 1.3],
+                      opacity: [0.3, 0]
+                    }}
+                    transition={{
+                      duration: 1,
+                      repeat: Infinity,
+                      ease: "easeOut",
+                      delay: 0.2
+                    }}
+                  />
+                </>
+              )}
+            </motion.div>
+          </motion.button>
+
+          <p className="text-sm text-gray-500 mt-4">
+            Sin compromiso • Sin registro • 100% gratis
+          </p>
         </motion.div>
       </motion.div>
-
-      {/* Mouse trail effect container */}
-      <div id="mouse-trail-container" className="pointer-events-none fixed inset-0 z-50" />
     </div>
   );
 }
