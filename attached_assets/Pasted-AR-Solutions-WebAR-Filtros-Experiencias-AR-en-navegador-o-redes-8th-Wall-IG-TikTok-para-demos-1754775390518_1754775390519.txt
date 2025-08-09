@@ -1,0 +1,68 @@
+AR Solutions (WebAR / Filtros)
+Experiencias AR en navegador o redes (8th Wall, IG/TikTok) para demos 3D, filtros y hunts. Ideal lanzamientos y storytelling; requiere buena conectividad. Entregables: capturas/links y analíticas de uso.
+
+AI Applications (Generativa)
+Imagen/video/música generativa en vivo para personalización y visuales reactivos. Ideal hubs de innovación y stands. Requiere GPU/edge; outputs descargables y métricas.
+
+AI Avatar Interactions
+Avatar parlante en tótem que guía, responde FAQs y cuenta historias; multilenguaje. Ideal información/recepción. Necesita internet estable; logs de preguntas y uso.
+
+Virtual Events Platforms
+Plataformas para eventos virtuales/híbridos con streaming, stands y networking. Implementación por semanas; soporte técnico. Entregables: grabaciones y analítica completa.
+
+Photo Studios & Interactive Booths
+Photo/GIF booth con DSLR, luces e impresión/QR. Alto throughput para fiestas, ferias y HR. Entregables listos para compartir; branding en marcos y fondo.
+
+FaceSwap con IA
+Intercambio de rostro con plantillas temáticas (cine/deporte/etc.). Ideal entretenimiento y UGC. Requiere consentimiento y moderación; entrega imagen/video.
+
+Photo Mosaics
+Fotos de asistentes forman un mosaico digital/físico de marca (in situ o desde hashtag). Ideal cultura interna y grandes eventos. Métricas de contribución y pieza final.
+
+AI-Generated Art Installations
+Estaciones para generar arte con IA y proyectarlo/imprimirlo. Ideal educación y marcas creativas. Prompts curados; outputs digitales/prints.
+
+Glambot (Brazo robótico)
+Videos cinematográficos slow-motion con coreografía y edición inmediata. Wow premium para alfombras rojas y lanzamientos. Requiere área segura/rigging; bajo-medio throughput.
+
+Hashtag Stations / Hashtag Wall
+Agrega y modera publicaciones con un hashtag para mostrar/imprimir en vivo. Ideal concursos y social hubs; requiere internet. Entregables: feed curado y prints.
+
+Holographic Displays (Holobox/Fans/Proyección)
+Hologramas 3D sin gafas para producto y keynotes. Funciona mejor con luz controlada; puede requerir rigging. Entregables: loops/animaciones 3D.
+
+Instaclip Video Booths
+Captura de video dinámica tipo “red carpet” portátil con edición rápida y branding. Ideal conciertos/ferias. Entrega link/QR inmediato para compartir.
+
+InstaTattoo Printing
+Tatuajes temporales impresos al instante con diseños de marca (opción AR). Ideal festivales/retail. Alto throughput; higiene y materiales seguros.
+
+Message Booths
+Mensajes manuscritos/dibujos que se convierten en animaciones y se muestran en un muro. Ideal HR, causas y aniversarios. Moderación simple; export de piezas.
+
+X-ray Chroma Effects
+Chroma key creativo que “revela” mundos/infos al interactuar. Ideal storytelling y educación. Requiere iluminación uniforme; output foto/video.
+
+Multicam / Bullet Time
+Arreglo multicámara para efecto “Matrix” 180–360°. Showstopper para deportes/gaming. Gran footprint y setup; entrega GIF/clip listos para compartir.
+
+Interactive Walls & Games
+Muros/juegos con sensores/botones y pantalla con puntajes/leaderboard. Ideal stands y activaciones deportivas. Capta datos básicos de uso.
+
+Virtual Reality (VR) Experiences
+Demos y juegos VR con estaciones atendidas. Ideal educación inmersiva y producto complejo. Menor throughput por sesión; higiene y área segura.
+
+Fake OOH / Projection Mapping + AR
+Stunts urbanos con mapping/AR para alto impacto PR. Requiere permisos y producción robusta. Entregables: piezas hero y métricas de alcance.
+
+Muro Interactivo (2×2 m, 6 botones) – NUEVO
+Estructura 2×2 con 6 botones y pantalla central; cambia contenido (specs/juegos) al tocar. Ideal stands compactos y demo de producto. Log de clics y dwell time.
+
+Action Figure con IA – NUEVO
+Tótem 55” con cámara que transforma a la persona en figura de acción dentro de una “caja” de marca. Ideal gaming/comics/lanzamientos. Entrega imagen 1080–4K + QR/print.
+
+AI Identity (Character Builder) – NUEVO
+Retratos temáticos generados por IA según el concepto del evento (gladiador, cyberpunk, etc.). Ideal eventos temáticos. Galería/descarga con estilos predefinidos.
+
+Sketchbot (Mini brazos dibujantes) – NUEVO
+Brazos robóticos que dibujan retratos tipo sketch/caricatura desde una foto. Ideal lounges premium y HR creativo. Entrega física + archivo digital (QR).
